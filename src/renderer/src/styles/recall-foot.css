@@ -1,0 +1,28 @@
+.t-msg > .t-msg-foot > .t-recall {
+  order: -2;
+  margin-top: 0;
+  line-height: 24px;
+}
+.t-msg > .t-msg-foot:has(> .t-recall) {
+  opacity: 1;
+}
+.t-msg > .t-msg-foot:has(> .t-recall) > :not(.t-recall) {
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+.t-msg:hover > .t-msg-foot:has(> .t-recall) > *,
+.t-msg > .t-msg-foot:has(> .t-recall):focus-within > *,
+.t-msg > .t-msg-foot:has(> .t-recall):has(> .msg-foot[data-latest]) > *,
+.t-msg > .t-msg-foot:has(> .t-recall):has([data-state='copied'], [data-state='failed'], .msg-confirm, .msg-error, .msg-retracted) > * {
+  opacity: 1;
+}
+.t-msg > .t-msg-foot:has(> .t-recall[open]) {
+  height: auto;
+  min-height: 24px;
+  flex-wrap: wrap;
+}
+.t-msg > .t-msg-foot > .t-recall[open] {
+  order: 1;
+  flex-basis: 100%;
+  max-width: none;
+}

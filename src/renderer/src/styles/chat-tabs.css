@@ -1,0 +1,202 @@
+.head-tabs {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: -4px;
+}
+.chat-tabs-list {
+  min-width: 0;
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chat-tabs-list::-webkit-scrollbar {
+  display: none;
+}
+.chat-tab {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 200px;
+  display: flex;
+  align-items: center;
+  height: 28px;
+  border-radius: var(--radius-sm, 6px);
+  color: var(--text-muted);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.chat-tab:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+.chat-tab.is-on {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+.chat-tab.is-drop {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.chat-tab-pick {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 2px 0 6px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.chat-tab-pick:focus-visible,
+.chat-tab-more:focus-visible,
+.chat-tab-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.chat-tab-face {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+}
+.chat-tab-status {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.chat-tab-status.is-running {
+  background: var(--clay);
+}
+.chat-tab-status.is-needs {
+  background: var(--warning);
+}
+:root[data-beat] .chat-tab-status.is-running {
+  opacity: 0.25;
+}
+.chat-tab-name {
+  flex: 0 1 auto;
+  min-width: 3.5ch;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chat-tab-unread {
+  flex: none;
+  min-width: 15px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 10px;
+  line-height: 15px;
+  text-align: center;
+}
+.chat-tab-more,
+.chat-tab-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.chat-tab-more {
+  margin-right: 2px;
+}
+.chat-tab-close {
+  position: absolute;
+  top: 5px;
+  right: 22px;
+  background: var(--surface-hover);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.chat-tab:hover .chat-tab-close,
+.chat-tab-close:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}.chat-tab-more:hover,
+.chat-tab-more[aria-expanded='true'],
+.chat-tab-close:hover {
+  background: var(--surface-press, var(--surface-hover));
+  color: var(--text);
+}
+.chat-tabs-new {
+  flex: none;
+}
+.chat-tabs-new[aria-expanded='true'] {
+  background: var(--surface-hover);
+}
+.head-tabs > .float-picker,
+.head-tabs > .chat-tabs-picker > .float-picker {
+  top: calc(100% + 8px);
+  left: 0;
+  right: auto;
+  z-index: 30;
+  width: min(440px, 86vw);
+  max-height: 360px;
+}
+
+.chat-tabs-picker .float-picker {
+  top: var(--chat-tabs-picker-top, 40px);
+}
+
+.float-card {
+  overflow: clip;
+}
+.float-card > .float-head {
+  position: relative;
+  background: var(--surface);
+}
+.float-card .head-tabs {
+  position: static;
+}
+.float-card .head-tabs > .float-picker,
+.float-card .head-tabs > .chat-tabs-picker > .float-picker {
+  left: 8px;
+  right: 8px;
+  width: auto;
+}
+.main-chat-tabs {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.main-chat-tabs > .hxl-chat {
+  flex: 1;
+  min-height: 0;
+}
+.main-chat-tabs > .chat-tabs-picker .float-picker {
+  left: 50%;
+  right: auto;
+  width: min(560px, calc(100% - 24px));
+  transform: translateX(-50%);
+  top: 44px;
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://pbs.twimg.com https://abs.twimg.com; frame-src 'self' blob: http://127.0.0.1:2718 http://127.0.0.1:2719 http://127.0.0.1:2720 http://localhost:2718 http://localhost:2719 http://localhost:2720 http://127.0.0.1:3010 http://127.0.0.1:5173 http://127.0.0.1:47310" />    <title>Neurath</title>
+    <!-- The page's background before its stylesheets load (with the modules, in development): tokens.css's --bg. -->
+    <style>
+      html { background: #fcfcfb; }
+      html[data-theme='dark'] { background: #141414; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Before the modules and the first paint: holds the last frame over a reload (see the file). -->
+    <script src="/last-frame.js"></script>
+    <script type="module" src="/src/recover.ts"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

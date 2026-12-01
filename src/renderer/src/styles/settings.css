@@ -1,0 +1,199 @@
+.settings-api-key {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.settings-api-key .settings-inline {
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+.settings-api-key input {
+  flex: 1;
+  min-width: 0;
+  width: 180px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--field, var(--surface));
+  color: var(--text);
+}
+.settings-scrim {
+  position: fixed;
+  z-index: 60;
+}
+.dialog.settings {
+  position: relative;
+  width: min(760px, calc(100vw - 48px));
+  height: min(540px, calc(100vh - 48px));
+  padding: 0;
+  display: grid;
+  grid-template-columns: 188px 1fr;
+  overflow: hidden;
+}
+.settings-nav {
+  background: var(--bg-sunken);
+  border-right: 1px solid var(--border);
+  padding: 20px 10px;
+  overflow: auto;
+}
+.settings-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  padding: 0 10px 14px;
+}
+.settings-tab {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--text-2);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.settings-tab:hover {
+  background: var(--surface-hover);
+}
+.settings-tab.is-selected {
+  background: var(--selected);
+  color: var(--text);
+  font-weight: 500;
+}
+.settings-tab:focus-visible,
+.settings-switch:focus-visible,
+.settings-seg button:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 1px;
+}
+.settings-body {
+  padding: 22px 28px 28px;
+  overflow: auto;
+  min-width: 0;
+  animation: fade var(--dur) var(--ease);
+}
+.settings-heading {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.settings-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 18px;
+  line-height: 1;
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.settings-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+.settings-hint {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.settings-control {
+  flex: none;
+}
+.settings-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.settings-note {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--text-2);
+  background: var(--bg-sunken);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+.settings-error {
+  margin: 8px 0;
+  font-size: 12px;
+  color: var(--danger);
+}
+.settings-switch {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--border-strong);
+  transition: background var(--dur) var(--ease);
+}
+.settings-switch.is-on {
+  background: var(--success);
+}
+.settings-switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.settings-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--on-fill);
+  box-shadow: 0 1px 2px rgb(var(--shadow-rgb) / 0.25);
+  transition: transform var(--dur) var(--ease);
+}
+.settings-switch.is-on .settings-knob {
+  transform: translateX(14px);
+}
+.settings-seg {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 8px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+}
+.settings-seg button {
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-2);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.settings-seg button:hover {
+  background: var(--surface-hover);
+}
+.settings-seg button.is-selected {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.settings-select,
+.settings-number {
+  height: 28px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--field, var(--surface));
+  color: var(--text);
+  font-size: 13px;
+  padding: 0 8px;
+}
+.settings-select {
+  max-width: 220px;
+}
+.settings-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.settings-number {
+  width: 64px;
+}

@@ -1,0 +1,146 @@
+.ph-backbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 12px 0 6px;
+  border-bottom: 0.5px solid var(--border);
+  color: var(--accent, var(--text));
+  font-size: 16px;
+  font-weight: 500;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--dur) var(--ease);
+}
+.ph-backbar:active {
+  background: var(--surface-hover);
+}
+
+.rel.is-phone-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+.rel.is-phone-list > .rel-side {
+  width: auto;
+  border-right: 0;
+}
+.rel.is-phone-list .rel-row {
+  min-height: 44px;
+}
+.rel.is-phone-list .rel-group {
+  min-height: 40px;
+}
+.rel.is-phone-detail {
+  display: flex;
+  flex-direction: column;
+}
+.rel.is-phone-detail > .rel-detail {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.app .screen-live-files .lf-body:is(.ph-show-tree, .ph-show-file) {
+  grid-template-areas: none;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.app .screen-live-files .lf-body:is(.ph-show-tree, .ph-show-file) > * {
+  grid-area: 1 / 1;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+}
+.app .screen-live-files .lf-body.ph-show-tree > .lf-pane,
+.app .screen-live-files .lf-body.ph-show-file > .tree {
+  display: none;
+}
+.lf-body.ph-show-tree .tree-row {
+  min-height: 40px;
+}
+.lf-body.ph-show-file .editor-path {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+@media (max-width: 700px) {
+  .screen-live-files .lf-root {
+    display: none;
+  }
+
+  .screen-compute .page-head {
+    padding: 8px 16px 10px;
+  }
+  .screen-compute .page-kicker {
+    display: none;
+  }
+  .screen-compute .sky {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .screen-compute .sky-nav {
+    display: flex;
+    gap: 6px;
+    padding: 6px 12px 8px;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 0.5px solid var(--border);
+    scrollbar-width: none;
+  }
+  .screen-compute .sky-nav > div {
+    display: contents;
+  }
+  .screen-compute .sky-nav-group {
+    display: none;
+  }
+  .screen-compute .sky-nav button {
+    flex: none;
+    width: auto;
+    min-height: 36px;
+    white-space: nowrap;
+  }
+  .screen-compute .sky-pane {
+    min-width: 0;
+    padding: 12px 14px 24px;
+    overflow: auto;
+  }
+  .screen-compute .sky-head {
+    flex-wrap: wrap;
+  }
+  .screen-compute .sky-table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .wro-head {
+    flex-wrap: wrap;
+  }
+  .wr-drag {
+    display: none;
+  }
+  .screen .wro-body {
+    overflow-x: hidden;
+  }
+  .screen .wro-body > .wro-diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .wro-diagram > .wro-edges {
+    display: none;
+  }
+  .wro-diagram > .wro-head-cell {
+    order: calc(var(--col, 0) * 2);
+    min-width: 0;
+  }
+  .wro-diagram > .wro-col {
+    order: calc(var(--col, 0) * 2 + 1);
+    min-width: 0;
+  }
+  .wro-diagram .wro-node {
+    min-height: 40px;
+  }
+}

@@ -1,0 +1,3 @@
+::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--text-muted) calc(var(--scrollbar-shown, 0) * 28%), transparent);
+}

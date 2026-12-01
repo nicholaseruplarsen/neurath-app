@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Neurath's boat: rebuilt plank by plank while it stays afloat. The clay plank is the one being replaced. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d2b27"/>
+      <stop offset="1" stop-color="#161513"/>
+    </linearGradient>
+    <linearGradient id="sail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#faf9f5"/>
+      <stop offset="1" stop-color="#e6e1d3"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <g clip-path="url(#tile)">
+    <!-- Mast and sails -->
+    <rect x="504" y="236" width="16" height="316" rx="8" fill="#faf9f5"/>
+    <path d="M536 262 L536 524 L716 524 Z" fill="url(#sail)"/>
+    <path d="M488 312 L488 524 L366 524 Z" fill="#faf9f5" opacity="0.72"/>
+    <!-- Hull: three planks; the middle one slides into place -->
+    <path d="M232 560 L792 560 L769 600 L255 600 Z" fill="#faf9f5"/>
+    <path d="M300 612 L803 612 L780 652 L323 652 Z" fill="#c96442"/>
+    <path d="M261 664 L763 664 L740 704 L284 704 Z" fill="#faf9f5"/>
+    <!-- Sea -->
+    <path d="M100 772 C 190 742, 260 742, 350 772 S 510 802, 600 772 S 760 742, 924 772" fill="none" stroke="#faf9f5" stroke-width="20" stroke-linecap="round" opacity="0.38"/>
+    <path d="M100 842 C 190 812, 260 812, 350 842 S 510 872, 600 842 S 760 812, 924 842" fill="none" stroke="#faf9f5" stroke-width="20" stroke-linecap="round" opacity="0.18"/>
+  </g>
+</svg>

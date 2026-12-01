@@ -1,0 +1,109 @@
+:root:is([data-bubble-colors='mine'], [data-bubble-colors='group']) .t-msg-owner .t-msg-body {
+  --bubble-tint: var(--my-tint);
+  background: color-mix(in oklab, var(--bubble), var(--my-tint) var(--tint-share));
+}
+
+:root[data-bubble-colors='group'] .t-msg-relay.t-msg-incoming[data-group-tint] .t-msg-body {
+  --bubble-tint: var(--group-tint);
+  background: color-mix(in oklab, var(--bubble), var(--group-tint) var(--tint-share));
+}
+
+:root:is([data-bubble-colors='mine'], [data-bubble-colors='group']) .t-msg-owner .t-msg-body,
+:root[data-bubble-colors='group'] .t-msg-relay.t-msg-incoming[data-group-tint] .t-msg-body {
+  --bg-sunken: color-mix(in oklab, var(--bubble-tint) var(--bubble-sunken-mix), var(--bubble-sunken-base));
+  --surface: var(--bg-sunken);
+  --field: var(--bg-sunken);
+  --border: color-mix(in oklab, var(--bubble-tint) var(--bubble-border-mix), var(--bubble-border-base));
+}
+
+:root[data-bubble-colors='group'] .screen-jarvis.is-phone .t-msg-relay.t-msg-incoming[data-group-tint] .t-msg-body {
+  background: none;
+  border-left: 3px solid color-mix(in oklab, var(--group-tint), white 25%);
+  padding-left: 12px;
+}
+
+:root[data-bubble-sides='mine'] .t-msg-incoming {
+  align-items: flex-start;
+}
+:root[data-bubble-sides='mine'] .t-msg-incoming > .t-env-label {
+  justify-content: flex-start;
+}
+:root[data-bubble-sides='mine'] .t-msg-incoming > .t-env-label :is(.ag-avatar, .t-name-link > .ag-avatar) {
+  order: -1;
+}
+:root[data-bubble-sides='mine'] .t-msg-incoming > .t-env-label .t-env-about {
+  order: 1;
+}
+:root[data-bubble-sides='mine'] .t-msg-incoming > .t-msg-foot {
+  justify-content: flex-start;
+}
+
+.bubble-tints {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 6px 12px;
+  margin-top: 8px;
+}
+.bubble-tint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 6px;
+  border-radius: var(--radius);
+  transition: background var(--dur) var(--ease);
+}
+.bubble-tint:hover {
+  background: var(--surface-hover);
+}
+.bubble-tint input[type='color'] {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.bubble-tint input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.bubble-tint input[type='color']::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+.bubble-tint input[type='color']:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.bubble-tint-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-2);
+}
+.bubble-tint-sample {
+  margin-left: auto;
+  flex: none;
+  width: 34px;
+  height: 18px;
+  border-radius: 9px;
+}
+.bubble-tints-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+.bubble-tint-reset {
+  flex: none;
+  width: 24px;
+  padding: 0;
+}
+.bubble-tint-reset:disabled {
+  visibility: hidden;
+}
+.bubble-tints-foot {
+  gap: 6px;
+}

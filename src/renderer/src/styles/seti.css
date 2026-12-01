@@ -1,0 +1,19 @@
+@font-face {
+  font-family: 'seti';
+  src: url('../assets/seti/seti.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+.seti-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  font-family: 'seti';
+  font-size: 21px;
+  line-height: 1;
+  color: var(--seti-dark);
+  -webkit-font-smoothing: antialiased;
+}

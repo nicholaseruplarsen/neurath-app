@@ -1,0 +1,61 @@
+.rd-log-wrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+.rd-log-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.rd-log-bar .rd-filter {
+  margin-bottom: 0;
+}
+.rd-log-n {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.rd-log {
+  margin: 0;
+  height: min(60vh, 640px);
+  overflow: auto;
+  padding: 8px 10px;
+  font: 12px/1.5 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.rd-log:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.rd-log-line {
+  display: block;
+  padding-left: 56px;
+  text-indent: -56px;
+}
+.rd-log-line.is-stderr {
+  color: var(--warning);
+}
+.rd-log-t {
+  display: inline-block;
+  width: 56px;
+  text-indent: 0;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.rd-log-jump {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  animation: rd-in var(--dur) var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-log-jump {
+    animation: none;
+  }
+}

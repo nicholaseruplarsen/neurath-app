@@ -1,0 +1,129 @@
+.bp {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--radius);
+  background: var(--bg-sunken);
+  animation: rc-in calc(var(--dur) * 1.5) var(--ease);
+}
+.bp-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 4px 4px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border);
+}
+.bp-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 220px;
+  min-width: 96px;
+  border-radius: 6px 6px 0 0;
+  color: var(--text-muted);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.bp-tab:hover {
+  background: var(--surface-hover);
+  color: var(--text-2);
+}
+.bp-tab.is-on {
+  background: var(--bg);
+  color: var(--text);
+}
+.bp-tab.is-on::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--info);
+  animation: bp-under var(--dur) var(--ease);
+}
+@keyframes bp-under {
+  from {
+    transform: scaleX(0.6);
+    opacity: 0;
+  }
+}
+.bp-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: inherit;
+  cursor: pointer;
+}
+.bp-tab-btn:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: -2px;
+  border-radius: 6px 6px 0 0;
+}
+.bp-tab-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.bp-tab-time {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+.bp-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.5;
+}
+.bp-dot.is-live {
+  background: var(--ok, var(--signal-green));
+  opacity: 1;
+  animation: bp-pulse 1.6s ease-in-out infinite;
+}
+@keyframes bp-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+.bp-tab-close {
+  flex-shrink: 0;
+  margin-right: 4px;
+  opacity: 0.6;
+}
+.bp-view {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+  min-width: 0;
+  animation: bp-view-in var(--dur) var(--ease);
+}
+@keyframes bp-view-in {
+  from {
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp,
+  .bp-view,
+  .bp-tab.is-on::after,
+  .bp-dot.is-live {
+    animation: none;
+  }
+}

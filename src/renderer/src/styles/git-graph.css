@@ -1,0 +1,357 @@
+.plan-card {
+  align-self: stretch;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13px;
+  min-width: 0;
+}
+.plan-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.plan-title {
+  font-weight: 600;
+  color: var(--text);
+}
+.plan-count {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.plan-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.plan-step-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 26px;
+  padding: 2px 6px;
+  margin: 0 -6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.plan-step-line:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+.plan-step-line:disabled {
+  cursor: default;
+}
+.plan-step[data-status='completed'] .plan-step-text {
+  color: var(--text-muted);
+}
+.plan-step[data-status='in_progress'] .plan-step-text {
+  color: var(--text);
+  font-weight: 500;
+}
+.plan-step-text {
+  flex: 1;
+  min-width: 0;
+}
+.plan-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--text-faint);
+  border-radius: 50%;
+  color: var(--bg);
+}
+.plan-step[data-status='pending'] .plan-mark {
+  border-style: dashed;
+}
+.plan-step[data-status='in_progress'] .plan-mark {
+  border-color: color-mix(in srgb, var(--text-muted) 30%, transparent);
+  border-top-color: var(--text);
+}
+.plan-step .plan-mark.is-working {
+  animation: t-spin 0.9s linear infinite;
+}
+.plan-step .plan-mark.is-working::before {
+  content: none;
+}
+.plan-step[data-status='completed'] .plan-mark {
+  border-color: var(--text-muted);
+  background: var(--text-muted);
+}
+.plan-step-calls {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.plan-step-chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text-faint);
+  transition: transform var(--dur) var(--ease);
+}
+.plan-step-line[aria-expanded='true'] .plan-step-chevron {
+  transform: rotate(90deg);
+}
+.plan-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 10px 0 10px 6px;
+  padding-left: 14px;
+  border-left: 1px solid var(--border);
+}
+.plan-step-body.is-opening {
+  animation: drop-in var(--dur) var(--ease);
+}
+.convs-group-head > svg {
+  transition: transform var(--dur) var(--ease);
+}
+.convs-group-head[aria-expanded='true'] > svg {
+  transform: rotate(90deg);
+}
+.convs-list.is-opening,
+.board-cols.is-opening {
+  animation: drop-in var(--dur) var(--ease);
+}
+
+.next-step {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13px;
+}
+.next-step p {
+  margin: 0;
+}
+.next-step-recap {
+  color: var(--text-muted);
+}
+.next-step-ask {
+  font-weight: 500;
+  color: var(--text);
+}
+.next-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.git-graph {
+  margin: 6px 0 4px;
+  flex-shrink: 0;
+}
+.git-graph-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 24px;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.git-graph-head:hover {
+  background: var(--surface-press);
+  color: var(--text-2);
+}
+.git-graph-count {
+  margin-left: auto;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.git-graph-body {
+  max-height: 264px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.git-graph-body.is-folded {
+  max-height: none;
+}
+.git-graph-body.is-faded {
+  -webkit-mask-image: linear-gradient(to bottom, var(--mask-opaque) calc(100% - 22px), transparent);
+  mask-image: linear-gradient(to bottom, var(--mask-opaque) calc(100% - 22px), transparent);
+}
+.git-graph-main {
+  position: relative;
+}
+.git-graph-empty {
+  margin: 4px 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.git-graph-canvas {
+  position: relative;
+}
+.git-graph-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+.git-graph-svg path {
+  fill: none;
+  stroke-width: 1.5;
+}
+.git-subject.is-pending {
+  color: var(--text-muted);
+  font-style: italic;
+}
+.git-graph-svg path.is-new {
+  animation: git-fade calc(var(--dur) * 4) var(--ease) both;
+}
+.git-node.is-new {
+  animation: git-pop calc(var(--dur) * 3) var(--ease) both;
+}
+.git-pulse {
+  fill: none;
+  stroke-width: 1.2;
+  opacity: 0.45;
+}
+.git-pulse.is-working {
+  stroke-dasharray: 2.5 2.5;
+  opacity: 0.25;
+}
+:root[data-beat] .git-pulse.is-working {
+  opacity: 0.9;
+}
+.git-row {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 4px;
+  font-size: 12px;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.git-row {
+  left: 0;
+  text-decoration: none;
+  user-select: none;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color var(--dur) var(--ease);
+}
+.git-row:hover {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.git-row[aria-current='page'] {
+  background: color-mix(in srgb, var(--git-lane-blue) 14%, transparent);
+}
+.git-row.is-new {
+  animation: git-slide calc(var(--dur) * 3) var(--ease) both;
+}
+.git-subject {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.git-ref,
+.git-agent {
+  flex-shrink: 0;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  line-height: 16px;
+  border: 1px solid currentColor;
+}
+.git-ref.is-trunk {
+  font-weight: 600;
+}
+.git-ref.is-tag {
+  border-style: dashed;
+}
+.git-agent {
+  color: var(--text-muted);
+  border-color: var(--border-strong);
+}
+.git-dirty {
+  margin-left: 3px;
+  color: var(--clay);
+}
+@keyframes git-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes git-pop {
+  from { opacity: 0; transform: scale(0.2); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes git-slide {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .git-graph *, .git-graph *::before { animation: none !important; }
+}
+
+.is-inspecting,
+.is-inspecting * {
+  cursor: crosshair !important;
+}
+.inspect-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+}
+.inspect-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1.5px solid var(--accent, var(--accent-git));
+  background: color-mix(in srgb, var(--accent, var(--accent-git)) 12%, transparent);
+  border-radius: 3px;
+}
+.inspect-tag {
+  position: absolute;
+  bottom: 100%;
+  left: -1.5px;
+  margin-bottom: 3px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--accent, var(--accent-git));
+  color: var(--on-fill);
+  font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+}
+.inspect-hint,
+.inspect-error {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 81;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  pointer-events: none;
+}

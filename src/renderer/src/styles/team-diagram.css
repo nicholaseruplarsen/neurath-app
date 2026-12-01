@@ -1,0 +1,13 @@
+.ph-team > .hd-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.ph-team .hd {
+  height: 100%;
+  touch-action: none;
+}
+.ph-team .hd-zoom .icon-btn {
+  min-width: 36px;
+  min-height: 36px;
+}

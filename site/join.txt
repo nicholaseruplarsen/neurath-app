@@ -1,0 +1,50 @@
+# Set up Neurath
+
+You are an AI coding agent. Follow these steps to install Neurath for the person you are working with.
+Ask before anything that needs their password or admin rights. Report each step's result.
+
+Neurath is a desktop app (Electron) that shows every agent chat on this machine in one window.
+It needs macOS (12 or later) for the launcher app; on Linux or Windows it runs from the checkout.
+
+## 1. Check the tools
+
+- git, and Node.js 22 or later with npm: run `git --version` and `node --version`.
+  If Node is missing or older, install the current LTS (for example with nvm) and say so.
+
+## 2. Get the code
+
+    git clone {{REPO}} ~/neurath
+    cd ~/neurath
+
+If the clone asks for access, stop and tell the person: the repository may be private and their
+GitHub account needs an invite.
+
+## 3. Install and build
+
+    npm ci
+    npm run build
+
+Both must finish without errors. If `npm ci` fails, show the error; don't switch to `npm install`.
+
+## 4. Install the app
+
+On macOS:
+
+    node scripts/install-release-app.mjs
+
+This writes /Applications/Neurath.app, a few-KB launcher that starts the built app from ~/neurath.
+If Neurath is already installed and should stay untouched, use `--variant release` instead: it
+installs "Neurath Release" with its own profile and settings.
+
+On Linux or Windows: start it with `node_modules/.bin/electron .` from ~/neurath.
+
+## 5. Open it
+
+Open Neurath (`open -a Neurath` on macOS). On first start it lists the Claude Code, Codex, Gemini CLI
+and Cursor chats it finds on this machine. Search works at once; the faster file and text search
+tools (fsearch, sgrep) are offered as a one-time download, checked against pinned checksums.
+
+## 6. Tell the person
+
+Say what you installed, where (~/neurath and the app), and how to update later:
+`git pull && npm ci && npm run build` in ~/neurath, then reopen the app.

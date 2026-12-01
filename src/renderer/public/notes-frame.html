@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <!-- A knowledge-base post's own HTML and JS (components/NotesBlocks.tsx HtmlBlock). Loaded in a sandboxed frame
+         (allow-scripts, no same-origin), so it can't reach the app, its storage or the bridge; this policy also keeps
+         it off the network. Its content arrives by postMessage from the post that embeds it. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:" />
+    <style>
+      html { color-scheme: light dark; }
+      body { margin: 0; font: 14px/1.5 system-ui, sans-serif; background: transparent; }
+    </style>
+    <script>
+      // ⌘J opens the Harness chat from anywhere, focus in this frame included (data/harness-key.ts).
+      var forwardKeys = "addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='j'){e.preventDefault();parent.postMessage({type:'neurath-harness-key'},'*')}},true)"
+      addEventListener('message', function once(e) {
+        if (!e.data || e.data.type !== 'notes-frame') return
+        removeEventListener('message', once)
+        document.documentElement.dataset.theme = e.data.dark ? 'dark' : 'light'
+        document.body.style.color = e.data.dark ? '#eeeeec' : '#0b0b0b'
+        // Parsed as a document of its own, so its scripts run in order, as in a page.
+        document.open()
+        document.write('<!doctype html><html data-theme="' + (e.data.dark ? 'dark' : 'light') + '"><head><meta charset="utf-8"><style>html{color-scheme:' + (e.data.dark ? 'dark' : 'light') + '}body{margin:0;font:14px/1.5 system-ui,sans-serif;color:' + (e.data.dark ? '#eeeeec' : '#0b0b0b') + ';background:transparent}</style><script>' + forwardKeys + '<\/script></head><body>' + e.data.html + '</body></html>')
+        document.close()
+      })
+      parent.postMessage({ type: 'notes-frame-ready' }, '*')
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,295 @@
+.app.is-phone :is(button, a, [role='button'], [role='menuitem'], summary, label, select, input, textarea, .ib-row) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.app.is-phone :is(input, textarea, select) {
+  font-size: max(16px, 1em);
+}
+.app.is-phone .main * {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+.app.is-phone .transcript .t-msg {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.app.is-phone .transcript .t-msg.is-selecting,
+.app.is-phone .transcript .t-msg.is-selecting * {
+  -webkit-touch-callout: default;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.app.is-phone .transcript .t-msg > .t-msg-body {
+  transition: transform calc(var(--dur) * 1.6) var(--ease);
+}
+.app.is-phone .transcript .t-msg.ph-pressing > .t-msg-body {
+  transform: scale(0.96);
+  transition: transform calc(var(--dur) * 2) var(--ease-hold);
+}
+.app.is-phone .transcript .t-msg.ph-lifted > .t-msg-body {
+  visibility: hidden;
+}
+
+.app.is-phone .transcript .t-msg.ph-swiping,
+.app.is-phone .transcript .t-msg.ph-settle {
+  position: relative;
+}
+.app.is-phone .transcript .t-msg.ph-swiping::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -40px;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border-radius: 50%;
+  background: var(--surface-press, var(--surface));
+  opacity: var(--ph-reply, 0);
+  transform: scale(calc(0.6 + 0.4 * var(--ph-reply, 0)));
+}
+.app.is-phone .transcript .t-msg.ph-swiping::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -34px;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  background: var(--text-2);
+  opacity: var(--ph-reply, 0);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5 2.5 7 6 10.5M2.5 7H9a4.5 4.5 0 0 1 4.5 4.5v1'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5 2.5 7 6 10.5M2.5 7H9a4.5 4.5 0 0 1 4.5 4.5v1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.app.is-phone .transcript .t-msg.ph-swiping.is-armed::after {
+  background: var(--accent);
+}
+.ph-settle {
+  transition: transform calc(var(--dur) * 2) var(--ease) !important;
+}
+
+.ph-edge-drag {
+  transition: none !important;
+  box-shadow: -8px 0 24px rgb(var(--shadow-rgb) / 0.25);
+}
+
+.ph-pulling {
+  transition: none !important;
+}
+.ph-pull {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-2);
+  box-shadow: var(--shadow-pop);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0);
+  transition: opacity var(--dur) var(--ease);
+}
+.ph-pull.is-armed {
+  color: var(--accent);
+}
+.ph-pull.is-busy svg {
+  animation: ph-spin calc(var(--dur) * 5) linear infinite;
+}
+@keyframes ph-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ph-statusbar-tap {
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top);
+}
+
+.ph-msg-menu-back {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  touch-action: none;
+  background: rgb(var(--shadow-rgb) / 0.28);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  animation: ph-menu-fade calc(var(--dur) * 1.25) var(--ease) both;
+}
+.ph-msg-menu-back.is-leaving {
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+.ph-msg-menu-back.is-leaving > * {
+  transform: scale(0.94);
+  transition: transform var(--dur) var(--ease);
+}
+@keyframes ph-menu-fade {
+  from {
+    opacity: 0;
+  }
+}
+.ph-msg-preview {
+  position: fixed;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 18px;
+  animation: ph-lift calc(var(--dur) * 2.1) var(--ease) both;
+  -webkit-mask-image: linear-gradient(to bottom, rgb(var(--shadow-rgb)) calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to bottom, rgb(var(--shadow-rgb)) calc(100% - 28px), transparent);
+}
+@keyframes ph-lift {
+  0% {
+    transform: scale(0.96);
+  }
+  55% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.ph-msg-preview .ph-msg-ctx {
+  display: contents;
+}
+.ph-msg-preview .ph-msg-ghost {
+  display: block;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+.ph-msg-preview .ph-msg-ghost > .t-msg-body {
+  margin: 0;
+  max-width: none;
+  box-shadow: 0 10px 30px rgb(var(--shadow-rgb) / 0.3);
+}
+.ph-msg-reacts {
+  position: fixed;
+  display: flex;
+  justify-content: space-around;
+  height: 48px;
+  padding: 0 6px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+  box-shadow: var(--shadow-pop);
+  animation: ph-menu-pop calc(var(--dur) * 1.75) var(--ease) both;
+}
+.ph-msg-reacts button {
+  width: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+}
+.ph-msg-reacts button.is-on {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.ph-msg-reacts button:disabled {
+  opacity: 0.4;
+}
+.ph-msg-menu {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 4px 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+  box-shadow: var(--shadow-pop);
+  animation: ph-menu-pop calc(var(--dur) * 1.75) var(--ease) both;
+}
+@keyframes ph-menu-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+.ph-msg-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+}
+.ph-msg-item + .ph-msg-item {
+  border-top: 0.5px solid var(--border);
+}
+.ph-msg-item:active:not([aria-disabled='true']) {
+  background: var(--surface-press, var(--hover));
+}
+.ph-msg-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.ph-msg-item[aria-disabled='true'] {
+  color: var(--text-3, var(--text-2));
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-msg-preview,
+  .ph-msg-reacts,
+  .ph-msg-menu {
+    animation: ph-menu-fade var(--dur) var(--ease) both;
+  }
+  .app.is-phone .transcript .t-msg.ph-pressing > .t-msg-body {
+    transform: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ph-msg-menu-back {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(var(--shadow-rgb) / 0.5);
+  }
+  .ph-msg-menu,
+  .ph-msg-reacts {
+    background: var(--surface);
+  }
+}
+
+.app.is-phone .t-more {
+  min-width: 32px;
+  min-height: 32px;
+}
+.hxl-kb-hide {
+  position: absolute;
+  right: 12px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  animation: fade var(--dur) var(--ease);
+}
+.ph-chat .hxl-kb-hide {
+  bottom: calc(var(--ph-composer, 104px) + var(--ph-below) + 16px);
+}
+button.ph-title {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: default;
+}

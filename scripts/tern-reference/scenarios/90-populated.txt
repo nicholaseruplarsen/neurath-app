@@ -1,0 +1,5 @@
+# Import only recorded text and selected local note copies.
+import-history
+shot populated-workspace
+key Meta+2
+shot populated-split-note

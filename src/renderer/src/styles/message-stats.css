@@ -1,0 +1,27 @@
+.t-msg-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 4px;
+  font-size: 11.5px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: default;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+.t-msg:hover > .t-msg-foot > .t-msg-stats,
+.t-msg-foot:focus-within > .t-msg-stats {
+  opacity: 1;
+}
+.t-msg-owner > .t-msg-foot > .t-msg-stats {
+  order: -1;
+}
+.t-run-line:is(:hover, :focus-visible) > .t-call-cost,
+.t-tool-row:is(:hover, :focus-within) .t-call-cost {
+  opacity: 1;
+}
+.t-call-cost {
+  margin-left: 8px;
+}

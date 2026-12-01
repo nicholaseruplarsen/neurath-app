@@ -1,0 +1,15 @@
+# Native devtools are separate headless documents, targeted explicitly.
+carly open
+shot carly
+carly close
+remote add
+shot add-host
+key Escape
+peek mission
+shot mission-control
+peek close
+devtools open
+target devtools
+shot devtools
+target main
+devtools close

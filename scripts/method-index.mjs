@@ -1,0 +1,137 @@
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
+
+const require = createRequire(import.meta.url)
+const ts = require('typescript')
+export const INDEX = 'docs/method-index.md'
+const BACKEND = 'src/backend/index.ts'
+const CONTROL = 'src/shared/control.ts'
+const TYPES = 'src/shared/backend.ts'
+
+const lineAt = (sf, pos) => sf.getLineAndCharacterOfPosition(pos).line + 1
+
+function resolveImport(root, from, spec) {
+  if (!spec.startsWith('.')) return null
+  const base = join(dirname(from), spec)
+  for (const p of [`${base}.ts`, `${base}.tsx`, join(base, 'index.ts')]) if (existsSync(join(root, p))) return p
+  return null
+}
+
+function defLine(root, file, name, member) {
+  const text = readFileSync(join(root, file), 'utf8')
+  const lines = text.split('\n')
+  const find = (re) => {
+    const i = lines.findIndex((l) => re.test(l))
+    return i < 0 ? null : i + 1
+  }
+  if (member) {
+    const start = find(new RegExp(`^export (?:default )?(?:abstract )?class ${name}\\b`)) ?? 1
+    const re = new RegExp(`^  (?:(?:public|private|readonly|static|async|get|set)\\s+)*${member}\\s*(?:[(<=:]|\\?)`)
+    const i = lines.findIndex((l, j) => j >= start - 1 && re.test(l))
+    return i < 0 ? null : i + 1
+  }
+  return find(new RegExp(`^export (?:async )?(?:function\\*? |const |let |class )${name}\\b`))
+}
+
+function delegate(root, method, body, imports, instances) {
+  const calls = []
+  const visit = (n) => {
+    if (ts.isCallExpression(n)) {
+      const e = n.expression
+      if (ts.isIdentifier(e) && imports.has(e.text)) calls.push({ fn: e.text, name: e.text })
+      else if (ts.isPropertyAccessExpression(e) && ts.isIdentifier(e.expression) && instances.has(e.expression.text)) calls.push({ obj: e.expression.text, member: e.name.text, name: e.name.text })
+    }
+    ts.forEachChild(n, visit)
+  }
+  visit(body)
+  const last = method.split('.').pop().toLowerCase()
+  const call = calls.find((c) => c.name.toLowerCase() === last) ?? calls.find((c) => c.name.toLowerCase().includes(last)) ?? calls[0]
+  if (!call) return null
+  if (call.fn) {
+    const file = imports.get(call.fn)
+    const line = file && defLine(root, file, call.fn)
+    return line ? `${file}:${line}` : null
+  }
+  const cls = instances.get(call.obj)
+  const file = imports.get(cls)
+  const line = file && defLine(root, file, cls, call.member)
+  return line ? `${file}:${line}` : null
+}
+
+export function methodIndex(root) {
+  const read = (p) => readFileSync(join(root, p), 'utf8')
+  const src = read(BACKEND)
+  const sf = ts.createSourceFile(BACKEND, src, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TS)
+  const imports = new Map()
+  const instances = new Map()
+  let handlers = null
+  for (const st of sf.statements) {
+    if (ts.isImportDeclaration(st) && st.importClause && !st.importClause.isTypeOnly) {
+      const file = resolveImport(root, BACKEND, st.moduleSpecifier.text)
+      const named = st.importClause.namedBindings
+      if (file && named && ts.isNamedImports(named))
+        for (const el of named.elements) if (!el.isTypeOnly) imports.set(el.name.text, file)
+    }
+    if (ts.isVariableStatement(st))
+      for (const d of st.declarationList.declarations) {
+        if (!ts.isIdentifier(d.name) || !d.initializer) continue
+        if (ts.isNewExpression(d.initializer) && ts.isIdentifier(d.initializer.expression)) instances.set(d.name.text, d.initializer.expression.text)
+        if (d.name.text === 'handlers' && ts.isObjectLiteralExpression(d.initializer)) handlers = d.initializer
+      }
+  }
+  if (!handlers) throw new Error(`${BACKEND}: no \`const handlers = {…}\` found`)
+
+  const control = read(CONTROL).split('\n')
+  let list = null
+  const tiers = new Map()
+  control.forEach((l, i) => {
+    const m = l.match(/^(?:export )?const ([A-Z_]+)\b/)
+    if (m) list = m[1]
+    else if (/^[\]}]/.test(l)) list = null
+    if (!list) return
+    for (const q of l.matchAll(/'([\w.]+)'/g)) if (!tiers.has(q[1])) tiers.set(q[1], `${list} ${CONTROL}:${i + 1}`)
+  })
+  const typeLines = new Map()
+  read(TYPES).split('\n').forEach((l, i) => {
+    const m = l.match(/^  '?([\w.]+)'?: \(/)
+    if (m && !typeLines.has(m[1])) typeLines.set(m[1], i + 1)
+  })
+
+  const rows = []
+  for (const p of handlers.properties) {
+    if (!p.name) continue
+    const name = ts.isStringLiteral(p.name) ? p.name.text : p.name.getText(sf)
+    const from = lineAt(sf, p.getStart(sf))
+    const to = lineAt(sf, p.getEnd())
+    const body = ts.isPropertyAssignment(p) ? p.initializer : p
+    const via = delegate(root, name, body, imports, instances)
+    const type = typeLines.get(name)
+    rows.push([name, from === to ? `${from}` : `${from}-${to}`, via ?? '', tiers.get(name) ?? 'untiered', type ? `${TYPES}:${type}` : ''])
+  }
+  rows.sort((a, b) => a[0].localeCompare(b[0]))
+  const out = [
+    '# Backend method index',
+    '',
+    '<!-- Generated by scripts/method-index.mjs (npm run parity and ship). Do not edit: change the sources and run npm run parity. -->',
+    '',
+    `Find a method with \`grep -F "'agent.send'" ${INDEX}\`, then Read only its slice (offset/limit) instead of the whole file. One line per method: its handler lines in ${BACKEND}, the function the handler hands its work to (if any), its app_call tier in ${CONTROL}, and its type in ${TYPES}.`,
+    '',
+    ...rows.map(([n, at, via, tier, type]) => `'${n}' ${BACKEND}:${at}${via ? ` → ${via}` : ''} | ${tier}${type ? ` | ${type}` : ''}`),
+    ''
+  ]
+  return out.join('\n')
+}
+
+export function writeMethodIndex(root) {
+  const next = methodIndex(root)
+  const path = join(root, INDEX)
+  if (existsSync(path) && readFileSync(path, 'utf8') === next) return false
+  writeFileSync(path, next)
+  return true
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const root = process.cwd()
+  console.log(writeMethodIndex(root) ? `${INDEX} rewritten.` : `${INDEX} is current.`)
+}

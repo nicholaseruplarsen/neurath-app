@@ -1,0 +1,38 @@
+# No recorded shell commands are executed.
+prefs close
+layout tiles
+shot workspace
+layout rail
+shot layout-rail
+layout float
+shot layout-float
+layout studio
+shot layout-studio
+layout tiles
+tabs vertical
+shot tabs-vertical
+tabs horizontal
+palette
+shot palette
+key Escape
+context pane
+shot pane-menu
+key Escape
+context tab
+shot tab-menu
+key Escape
+sessions
+shot sessions
+key Escape
+interface-style
+shot interface-style
+key Escape
+themes
+shot themes
+key Escape
+inbox
+shot inbox
+inbox close
+files show
+shot files
+files hide

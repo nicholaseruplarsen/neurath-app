@@ -1,0 +1,25 @@
+{
+  "_note": "Violations dev had when lint came in (2026-11-15), per rule and file: a file may keep this many but not add one. Fix one, lower its count; at 0, drop it. A kept entry says why in its rule's _note.",
+  "cross-host-ssh": {
+    "_note": "Own ssh spawns dev had when the rule came in (2026-11-19). box-metrics and wsl-monitor hold one long-lived stream each, not a per-call read. phone-sync (a one-shot write) and venture-flow (python asking coord) still spawn per call: move them onto cross-host.ts and drop them here.",
+    "src/backend/box-metrics.ts": 1,
+    "src/backend/phone-sync.ts": 1,
+    "src/backend/venture-flow.ts": 2,
+    "src/backend/wsl-monitor.ts": 2
+  },
+  "sync-loop": {
+    "_note": "Effect pairs dev had when the rule came in (2026-11-25), not loops today: TexAsk's reset effect and its finish effect hand off once per ask (onFinished clears pending), and LiveFileExplorer's file load and disk-change effects meet only when the file on disk changes. Give either a ref guard or a single source of truth and drop it here.",
+    "src/renderer/src/components/TexAsk.tsx": 1,
+    "src/renderer/src/screens/LiveFileExplorer.tsx": 1
+  },
+  "size": {
+    "_note": "Not a count: the most lines each renderer file already over 600 may have, its size on 2026-11-16 when the cap came in. Split one, lower its number; at 600 or under, drop it."
+  },
+  "timers": {
+    "_note": "Kept because each must run while the window is hidden, which everyVisible pauses. chat-notify: notifies when a chat finishes while he is away. held-chats: a lease the backend expires after 90 s, so open chats would be archived while the window is hidden. ui-actions: serves agents' ui.* app_calls, which must answer while the window is hidden or out of focus. recover: reloads a pending full reload once the window is idle, and hidden is the most idle it gets.",
+    "src/renderer/src/data/chat-notify.ts": 1,
+    "src/renderer/src/data/held-chats.ts": 1,
+    "src/renderer/src/data/ui-actions.ts": 1,
+    "src/renderer/src/recover.ts": 1
+  }
+}

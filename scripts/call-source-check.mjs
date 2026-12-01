@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict'
+import { callSource, countSource, busiestPerSource as topSources, addSources, addCallTimes } from '../src/shared/call-source.ts'
+assert.equal(callSource(), 'main')
+assert.equal(callSource({ client: 'window' }), 'main')
+assert.equal(callSource({ client: 'window', window: 'float' }), 'float')
+assert.equal(callSource({ client: 'phone' }), 'phone')
+assert.equal(callSource({ client: 'browser' }), 'browser')
+assert.equal(callSource({ agent: 'x', client: 'relay' }), 'agent')
+let c = countSource({}, 'main', 'agent.chats')
+c = countSource(c, 'main', 'agent.chats')
+c = countSource(c, 'phone', 'agent.chats')
+assert.deepEqual(c, { main: { 'agent.chats': 2 }, phone: { 'agent.chats': 1 } })
+assert.deepEqual(topSources({ main: { a: 1, b: 3, c: 2 } }, 2), { main: { b: 3, c: 2 } })
+assert.deepEqual(addSources({ main: { a: 1 } }, { main: { a: 2, b: 1 }, float: { a: 1 } }), { main: { a: 3, b: 1 }, float: { a: 1 } })
+assert.deepEqual(addCallTimes({ a: [1, 10, 10] }, { a: [2, 5, 4], b: [1, 1, 1] }), { a: [3, 15, 10], b: [1, 1, 1] })
+console.log('ok')

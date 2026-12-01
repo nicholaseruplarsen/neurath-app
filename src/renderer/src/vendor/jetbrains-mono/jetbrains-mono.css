@@ -1,0 +1,30 @@
+/* JetBrains Mono 2.304 (SIL OFL 1.1, see OFL.txt): the font Ghostty draws with when the configured one isn't
+   installed, so the terminal pane looks like Ghostty does on this Mac. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('./JetBrainsMono-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('./JetBrainsMono-Bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url('./JetBrainsMono-Italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 700;
+  font-display: block;
+  src: url('./JetBrainsMono-BoldItalic.woff2') format('woff2');
+}

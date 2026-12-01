@@ -1,0 +1,15 @@
+node_modules
+out/
+dist/
+test-results/
+playwright-report/
+tests/__screenshots__/actual/
+test-report.json
+.c2p/
+*.tsbuildinfo
+.ship.tsconfig.json
+# Anthropic's proprietary fonts: served to the phone from ~/.neurath/fonts (scripts/phone/server.mjs), never committed.
+Anthropic*.ttf
+Anthropic*.otf
+Anthropic*.woff
+Anthropic*.woff2

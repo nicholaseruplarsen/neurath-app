@@ -1,0 +1,180 @@
+.lf-tabs {
+  display: flex;
+  align-items: stretch;
+  flex: none;
+  height: 35px;
+  background: var(--bg-sunken);
+  border-bottom: 1px solid var(--border);
+}
+.lf-tabs-scroll {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.lf-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+.lf-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  max-width: 320px;
+  padding: 0 6px 0 12px;
+  border-right: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.lf-tab:hover {
+  background: var(--surface-hover);
+  color: var(--text-2);
+}
+.lf-tab.is-active {
+  background: var(--surface);
+  color: var(--text);
+  margin-bottom: -1px;
+  border-bottom: 1px solid var(--surface);
+}
+.lf-tab.is-active::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--accent-blue);
+}
+.lf-tab:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--info));
+  outline-offset: -2px;
+}
+.lf-tab.is-pinned {
+  padding-right: 14px;
+  cursor: default;
+}
+.lf-tab-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lf-tab-glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  flex: none;
+  font: 700 13px var(--font-serif);
+}
+.lf-tab-glyph.is-tex {
+  color: var(--accent-blue);
+}
+.lf-tab-glyph.is-pdf {
+  color: var(--danger);
+}
+.lf-tab-icon {
+  flex: none;
+}
+.lf-tab-close {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  visibility: hidden;
+}
+.lf-tab-close > * {
+  grid-area: 1 / 1;
+}
+.lf-tab.is-active .lf-tab-close,
+.lf-tab:hover .lf-tab-close,
+.lf-tab.is-dirty .lf-tab-close {
+  visibility: visible;
+}
+.lf-tab-close:hover {
+  background: var(--surface-hover);
+}
+.lf-tab-dot {
+  display: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.lf-tab.is-dirty .lf-tab-dot {
+  display: block;
+}
+.lf-tab.is-dirty .lf-tab-close svg {
+  display: none;
+}
+.lf-tab.is-dirty .lf-tab-close:hover .lf-tab-dot {
+  display: none;
+}
+.lf-tab.is-dirty .lf-tab-close:hover svg {
+  display: block;
+}
+.lf-tabs-end {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  min-width: 0;
+  padding: 0 6px;
+}
+.lf-tabs-end .tex-status {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-faint);
+}
+.lf-tabs-end .tex-status.is-bad {
+  color: var(--danger);
+}
+.lf-tabs-more {
+  font-size: 16px;
+  line-height: 1;
+}
+.lf-crumbs {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  height: 28px;
+  padding: 0 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--text-muted);
+  background: var(--surface);
+}
+.lf-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.lf-crumb.is-file {
+  gap: 5px;
+  color: var(--text-2);
+}
+.lf-crumb-sep {
+  color: var(--text-faint);
+}
+.lf-viewer.is-tex {
+  flex: 1;
+  min-height: 0;
+}
+.tex-pdf > .pv-root > .pv-bar,
+.tex-pdf .pv-bar {
+  height: 28px;
+  padding-block: 0;
+  border-bottom: 0;
+}

@@ -1,0 +1,13 @@
+.hxl-who-top .hxl-chat-name,
+.hxl-who-top .chat-host-tag {
+  flex: none;
+}
+.hxl-who-top .hxl-chat-subtitle {
+  flex: 1 1 auto;
+  max-width: max-content;
+}
+.hxl-who-top input.hxl-purpose-input {
+  flex: 1 1 auto;
+  max-width: none;
+  width: 100%;
+}

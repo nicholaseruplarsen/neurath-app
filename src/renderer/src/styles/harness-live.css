@@ -1,0 +1,438 @@
+.screen-jarvis.is-phone .hxl-chat-bar > .hxl-filter {
+  border-radius: 999px;
+  padding: 4px;
+  background: var(--ph-glass);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+}
+.screen-jarvis.is-phone .hxl-chat-bar > .hxl-filter > button {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.hxl-chat-bar > .hxl-side-toggle,
+.hxl-chat-bar > .hxl-side-toggle.is-on {
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.hxl-chat-bar > .hxl-side-toggle.is-on {
+  background: var(--selected);
+  color: var(--text);
+}
+.hxl-chat-bar > .hxl-side-toggle.is-on:hover {
+  background: var(--surface-press);
+}
+.hxl-chat-bar .hx-panel-title {
+  margin: 0;
+  padding: 0;
+}
+.hxl-transcript-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  contain: size layout style;
+}
+.hxl-transcript {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.hxl-chat-empty {
+  max-width: 560px;
+  margin: auto;
+  padding-bottom: 8vh;
+  text-align: center;
+  color: var(--text-2);
+}
+.hxl-chat-empty p + p {
+  margin-top: 8px;
+}
+.hxl-queued > .t-msg-body,
+.hxl-queued > .att-images {
+  opacity: 0.6;
+  transition: opacity var(--dur) var(--ease);
+}
+.hxl-chat-error {
+  margin: 0 14px 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+}
+.hxl-composer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: min(768px, calc(100% - 56px));
+  margin: 0 auto 14px;
+  padding: 8px 8px 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--field);
+  transition: border-color var(--dur) var(--ease);
+}
+.hxl-composer:focus-within {
+  border-color: var(--border-strong);
+}
+.hxl-composer textarea {
+  flex: 1;
+  resize: none;
+  field-sizing: content;
+  min-height: 2.9em;
+  max-height: min(40vh, 320px);
+  overflow-y: auto;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  line-height: 1.5;
+}
+.hxl-transcript .is-new > :is(.t-msg, .t-tool) {
+  animation: hxl-rise var(--dur) var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hxl-transcript .is-new > :is(.t-msg, .t-tool) {
+    animation: hxl-land var(--dur) var(--ease);
+  }
+}
+@keyframes hxl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.hxl-transcript .is-landed {
+  position: relative;
+}
+.hxl-transcript .is-landed > .t-msg > :is(.t-msg-body, .att-images) {
+  animation: hxl-land var(--dur) var(--ease);
+}
+.hxl-transcript .is-landed::after {
+  content: attr(data-was);
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  line-height: 24px;
+  font-size: 12px;
+  color: var(--text-muted);
+  opacity: 0;
+  pointer-events: none;
+  animation: hxl-status-out var(--dur) var(--ease);
+}
+.hxl-transcript .is-landed > .t-msg > .t-msg-foot {
+  animation: hxl-foot-in var(--dur) var(--ease);
+}
+@keyframes hxl-foot-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hxl-land {
+  from {
+    opacity: 0.6;
+  }
+}
+@keyframes hxl-status-out {
+  from {
+    opacity: 1;
+  }
+}
+
+.lf-root {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.lf-body {
+  grid-template-columns: var(--lf-tree, 300px) minmax(0, 1fr);
+}
+.app .screen-live-files > .lf-body {
+  padding: 0;
+  gap: 0;
+}
+.app .screen-live-files > .lf-body > .tree,
+.app .screen-live-files > .lf-body > .lf-pane :is(.lf-viewer, .file-split, .fs-group) {
+  border-radius: 0;
+  border-top: 0;
+  border-bottom: 0;
+  border-left: 0;
+}
+.app .screen-live-files > .lf-body > .lf-pane :is(.lf-viewer, .file-split, .fs-group) {
+  border-right: 0;
+}
+.app:not(.is-right) .screen-live-files > .lf-body > .tree {
+  border-right: 0;
+  border-left: 1px solid var(--border);
+}
+.app:not(.is-right) .lf-body {
+  grid-template-columns: minmax(0, 1fr) var(--lf-tree, 300px);
+}
+.app .lf-body.is-tree-hidden {
+  grid-template-columns: minmax(0, 1fr);
+}
+.lf-body.is-tree-hidden > .tree {
+  display: none;
+}
+.lf-body > .tree {
+  position: relative;
+}
+.lf-body > .tree > .pc-resizer:not(.is-flip) {
+  left: -6px;
+}
+.lf-body > .tree > .pc-resizer.is-flip {
+  left: auto;
+  right: -6px;
+}
+.app.is-right .lf-body > .tree > .pc-resizer:not(.is-flip),
+.app:not(.is-right) .lf-body > .tree > .pc-resizer.is-flip {
+  display: none;
+}
+.app:not(.is-right) .lf-body > .tree {
+  order: 2;
+}
+.screen-live-files .tree-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.screen-live-files .tree-list {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+.screen-live-files .tree-row {
+  width: 100%;
+  text-align: left;
+}
+.tree-note {
+  padding: 4px 12px;
+  line-height: 1.4;
+}
+.git-new {
+  color: var(--success);
+}
+.lf-error {
+  color: var(--danger);
+}
+.lf-viewer {
+  min-width: 0;
+}
+.lf-path {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.lf-empty {
+  padding: 28px;
+}
+.lf-viewer:has(> .lf-choose) {
+  display: flex;
+}
+.lf-choose {
+  margin: auto;
+  max-width: 420px;
+  padding-bottom: 8vh;
+  text-align: center;
+}
+.lf-choose kbd {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 1px 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.lf-code {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+}
+.lf-code pre {
+  margin: 0;
+  font: inherit;
+}
+.lf-gutter {
+  width: auto;
+  min-width: 48px;
+  padding-left: 8px;
+}
+.lf-text {
+  white-space: pre;
+  padding-right: 16px;
+}
+.lf-truncated {
+  grid-column: 1 / -1;
+  padding: 10px 16px;
+}
+
+.keep-alive {
+  display: contents;
+}
+.keep-alive[hidden] {
+  display: none;
+}
+.kept {
+  display: contents;
+}
+.kept > .screen {
+  animation: none;
+}
+
+.app button:not(:disabled):active {
+  transform: scale(0.97);
+}
+.app :is(.nav-item, .nav-session, .nav-chat, .tree-row, .convs-row, .convs-group-head, .lo-row, .assignment):not(:disabled):active {
+  transform: none;
+  background: var(--surface-press);
+}
+
+.app :is(button, a, [role='button'], summary):focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+.app .g-node:focus-visible {
+  outline: none;
+}
+.app .g-node:focus-visible circle:not(.g-halo) {
+  stroke: var(--clay);
+  stroke-width: 3px;
+}
+.app :is(.ib-row, .ib-chip, .ib-group-head, .nav-item, .nav-chat, .nav-session, .tree-row, .convs-row, .convs-group-head, .lo-row, .gtf-hit, .board-card, .csc):focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: -1px;
+}
+
+.app[data-mode='local'] .sidebar {
+  overflow: hidden;
+}
+.app[data-mode='local'] .nav {
+  flex-shrink: 0;
+}
+.app[data-mode='local'] .nav-folders {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.app[data-mode='local'] .sidebar-foot {
+  flex-shrink: 0;
+}
+
+.message-content {
+  overflow-wrap: anywhere;
+  font-size: var(--message-size, 14px);
+  line-height: calc(var(--message-size, 14px) + 6px);
+  min-width: 0;
+}
+.message-content > * + * {
+  margin-top: 12px;
+}
+.message-content :is(h1, h2, h3, h4) {
+  font-size: var(--message-size, 14px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.message-content :is(h1, h2) {
+  font-size: calc(var(--message-size, 14px) + 1px);
+}
+.message-content strong {
+  font-weight: 600;
+}
+.message-content ul, .message-content ol {
+  padding-left: 22px;
+  list-style: revert;
+}
+.message-content li + li {
+  margin-top: 4px;
+}
+.message-content blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 14px;
+  color: var(--text-muted);
+}
+.message-content a {
+  color: var(--info);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.message-content :not(pre) > code {
+  background: var(--bg-sunken);
+  border-radius: 4px;
+  padding: 2px 4px;
+  color: inherit;
+}
+.message-code, .message-table {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.message-code {
+  position: relative;
+  overflow: hidden;
+}
+.message-code > .copy-text {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: var(--bg-sunken);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.message-code:hover > .copy-text,
+.message-code > .copy-text:focus-visible,
+.message-code > .copy-text:is([data-state='copied'], [data-state='failed']) {
+  opacity: 1;
+}
+.message-code pre {
+  margin: 0;
+  padding: 12px 44px 12px 12px;
+  overflow: auto;
+  background: var(--bg-sunken);
+}
+.message-code code {
+  color: var(--text);
+  white-space: pre;
+}
+.message-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.message-table th, .message-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.message-table th {
+  background: var(--bg-sunken);
+  font-weight: 600;
+}
+.message-table tr:last-child td {
+  border-bottom: 0;
+}
+.copy-text {
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+.t-msg-body {
+  min-width: 0;
+}
+
+.hxl-chat-bar > :is(.btn, .chip, .hx-panel-title, .icon-btn) {
+  flex-shrink: 0;
+}
+
+.t-tool {
+  margin: -7px 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  min-width: 0;
+}

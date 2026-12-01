@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>Tern template · native replay</title>
+<style>html,body{margin:0;background:#101012;color:#ddd;font:13px system-ui;height:100%;overflow:hidden}header{height:40px;display:flex;align-items:center;gap:10px;padding:0 12px}select,button{background:#29292d;color:inherit;border:1px solid #444;border-radius:5px;padding:4px}#viewport{height:calc(100% - 40px);display:flex;align-items:center;justify-content:center}img{width:100%;height:100%;object-fit:contain;user-select:none}#error{color:#ff9696}small{margin-left:auto}</style>
+<header><span>Tern native replay</span><select id="surface"><option value="prefs close">Workspace</option><option value="prefs general">General</option><option value="prefs appearance">Appearance</option><option value="prefs terminal">Terminal</option><option value="prefs keyboard">Keyboard</option><option value="prefs git">Git</option><option value="prefs plugins">Plugins</option><option value="prefs sessions">Sessions</option><option value="prefs hosts">Hosts</option><option value="prefs databases">Databases</option><option value="prefs notebooks">Notebooks</option><option value="prefs carly">Carly</option><option value="prefs advanced">Advanced</option></select><button id="palette">Palette</button><button id="style">Style</button><button id="devtools">Devtools</button><button id="refresh">Refresh</button><span id="error"></span><small>Original renderer · local snapshot · editable CSS and scenarios</small></header>
+<div id="viewport"><img id="frame" draggable="false" tabindex="0" aria-label="Interactive native Tern reference"></div>
+<script>
+const frame=document.querySelector('#frame'),error=document.querySelector('#error');let pending=Promise.resolve();
+function show(r){frame.src='data:image/png;base64,'+r.png;error.textContent=''}
+function command(c){pending=pending.catch(()=>{}).then(()=>window.tern.command(c)).then(show).catch(e=>error.textContent=e.message);return pending}
+window.tern.frame().then(show).catch(e=>error.textContent=e.message)
+document.querySelector('#surface').onchange=e=>command('target main').then(()=>command(e.target.value))
+for(const [id,c] of [['palette','palette'],['style','interface-style']])document.querySelector('#'+id).onclick=()=>command('target main').then(()=>command(c))
+document.querySelector('#devtools').onclick=()=>command('target main').then(()=>command('devtools open')).then(()=>command('target devtools'))
+document.querySelector('#refresh').onclick=()=>window.tern.frame().then(show)
+function point(e){const b=frame.getBoundingClientRect(),s=Math.min(b.width/1440,b.height/900);return [Math.max(0,Math.min(1440,(e.clientX-b.left-(b.width-1440*s)/2)/s)),Math.max(0,Math.min(900,(e.clientY-b.top-(b.height-900*s)/2)/s))].map(n=>n.toFixed(2)).join(' ')}
+function mods(e){return ['ctrl','meta','alt','shift'].filter(k=>e[k+'Key']).join(' ')}
+frame.onclick=e=>{frame.focus();command('click '+point(e)+' '+mods(e))};frame.oncontextmenu=e=>{e.preventDefault();command('click '+point(e)+' right '+mods(e))};frame.ondblclick=e=>command('dblclick '+point(e))
+frame.onwheel=e=>{e.preventDefault();command('move '+point(e)).then(()=>command(`wheel ${-e.deltaX} ${-e.deltaY}`))}
+frame.onkeydown=e=>{e.preventDefault();if(e.key.length===1&&!e.metaKey&&!e.ctrlKey&&!e.altKey)command('type '+JSON.stringify(e.key));else command('key '+JSON.stringify(['Ctrl','Meta','Alt','Shift'].filter(k=>e[k.toLowerCase()+'Key']).concat(e.key).join('+')))}
+frame.onpaste=e=>{e.preventDefault();command('type '+JSON.stringify(e.clipboardData.getData('text').replace(/\r?\n/g,' ')))}
+</script>

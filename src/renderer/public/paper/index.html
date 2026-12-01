@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fieldwork — Design editor</title>
+<style>
+:root{--bg:#fcfcfb;--bg-sunken:#fafaf9;--surface:#fff;--surface-hover:rgb(11 11 11/.045);--surface-press:rgb(11 11 11/.08);--border:rgb(11 11 11/.1);--border-strong:rgb(11 11 11/.18);--text:#0b0b0b;--text-2:#52514e;--text-muted:#898781;--text-faint:#b4b2ab;--selected:#edece8;--ring:rgb(11 11 11/.3);--field:#fff;--field-scheme:light;--clay:#c96442;--on-fill:#fff;--radius-sm:6px;--radius:10px;--shadow:0 1px 2px rgb(31 30 29/.04),0 2px 8px rgb(31 30 29/.04);--shadow-pop:0 12px 40px rgb(31 30 29/.18),0 2px 6px rgb(31 30 29/.08);--font-sans:'Inter Variable',Inter,system-ui,sans-serif;--font-mono:'Geist Mono Variable','Geist Mono',ui-monospace,monospace;--dur:160ms;--ease:cubic-bezier(.2,.8,.2,1);--line:var(--border);--muted:var(--text-muted);--select:var(--clay);color-scheme:var(--field-scheme);font:13px/1.4 var(--font-sans);color:var(--text);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:grid;grid-template-rows:48px minmax(0,1fr);overflow:hidden;-webkit-font-smoothing:antialiased}button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid transparent;background:none;border-radius:var(--radius-sm);padding:5px 9px;white-space:nowrap;color:var(--text-2);transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}button:hover{background:var(--surface-hover);color:var(--text)}button:active{background:var(--surface-press)}button:focus-visible,input:focus-visible{outline:2px solid var(--ring);outline-offset:1px}button:disabled{opacity:.4;cursor:default;background:none}button[aria-pressed=true]{background:var(--selected);color:var(--text)}kbd{font:11px var(--font-mono);color:var(--text-faint);margin-left:5px}header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;background:var(--bg);border-bottom:1px solid var(--border);z-index:2}.brand,.tools,.actions{display:flex;align-items:center;gap:2px}.brand{gap:8px;white-space:nowrap}.brand strong{font-size:14px;font-weight:600;color:var(--text)}.brand span:last-child{color:var(--text-muted);font-size:12px}.actions button:last-of-type{background:var(--text);color:var(--bg);margin-left:4px}.actions button:last-of-type:hover{opacity:.88}.workspace{display:grid;grid-template-columns:208px minmax(0,1fr) 232px;min-height:0}aside{background:var(--bg);min-height:0;overflow:auto}.layers{border-right:1px solid var(--border)}.inspector{border-left:1px solid var(--border)}h2{font-size:12px;margin:0;font-weight:500;color:var(--text-muted)}aside h2{padding:14px 14px 8px}.layer-list{padding:0 6px}.layer{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:6px 8px;overflow:hidden}.layer span:last-child{overflow:hidden;text-overflow:ellipsis}.kind{width:16px;text-align:center;color:var(--text-faint);flex:none}.empty{color:var(--text-muted);margin:4px 14px 14px;font-size:12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 13px 12px}.fields label{min-width:0;display:grid;gap:4px;font-size:11px;color:var(--text-muted)}.fields .wide{grid-column:span 2}.fields input{min-width:0;width:100%;border:1px solid var(--border);background:var(--field);border-radius:var(--radius-sm);padding:5px 7px;height:30px;color:var(--text);color-scheme:var(--field-scheme)}.fields input:hover{border-color:var(--border-strong)}.fields input[type=color]{padding:3px}.divider{border-top:1px solid var(--border);margin:4px 0}.selection-actions{padding:0 9px 12px;display:flex;gap:2px;flex-wrap:wrap}.selection-actions button{font-size:12px}.viewport{position:relative;overflow:hidden;min-width:0;background:var(--bg-sunken);background-image:radial-gradient(var(--border-strong) 1px,transparent 1px);background-size:20px 20px;touch-action:none;outline:none}.viewport[data-tool]:not([data-tool=select]){cursor:crosshair}.viewport.panning{cursor:grabbing}.world{position:absolute;transform-origin:0 0;left:0;top:0}.item{position:absolute;user-select:none;transform-origin:0 0}.item.board{box-shadow:var(--shadow)}.item.text{white-space:pre-wrap;overflow:hidden;line-height:1.15;overflow-wrap:anywhere}.board-title{position:absolute;bottom:100%;left:0;color:var(--text-muted);margin-bottom:8px;font-size:12px;font-weight:500;white-space:nowrap;pointer-events:none}.outline{position:absolute;border:1px solid var(--select);pointer-events:none}.handle{position:absolute;width:9px;height:9px;border:1px solid var(--select);background:var(--surface);border-radius:2px;transform:translate(-50%,-50%);pointer-events:auto}.handle[data-dir=nw],.handle[data-dir=se]{cursor:nwse-resize}.handle[data-dir=ne],.handle[data-dir=sw]{cursor:nesw-resize}.on-canvas{position:absolute;left:12px;bottom:12px;display:flex;gap:2px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:3px;box-shadow:var(--shadow)}.on-canvas button{padding:4px 8px}.status{position:absolute;right:12px;bottom:16px;color:var(--text-muted);font-size:11px;pointer-events:none}.editor{position:absolute;resize:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--select);line-height:1.15;overflow:hidden}.export-menu{position:absolute;right:12px;top:44px;padding:4px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-pop)}.export-menu button{display:block;width:100%;text-align:left}[hidden]{display:none!important}
+@media(max-width:1000px){.brand span:last-child,kbd{display:none}.workspace{grid-template-columns:150px minmax(0,1fr) 172px}.actions,.tools{gap:0}header{padding:0 7px;gap:3px}}@media(max-width:720px){body{grid-template-rows:82px minmax(0,1fr)}header{display:grid;grid-template-columns:auto 1fr;grid-template-rows:40px 40px}.tools{grid-row:2;grid-column:span 2}.actions{justify-self:end}.workspace{grid-template-columns:minmax(0,1fr) 150px;grid-template-rows:minmax(0,1fr) 112px}.layers{grid-row:2;grid-column:1/-1;border-top:1px solid var(--line);border-right:0}.viewport{grid-row:1;grid-column:1}.inspector{grid-row:1;grid-column:2}.export-menu{top:38px}.status{display:none}}@media(max-width:440px){.brand strong{display:none}.viewport{min-width:0}.workspace{grid-template-columns:minmax(0,1fr) 120px}.fields{padding-inline:8px}.on-canvas{left:5px;bottom:5px}.on-canvas button{padding:5px}}
+</style>
+<style>
+.viewport[data-tool=pan]{cursor:grab}.viewport.panning[data-tool]{cursor:grabbing}
+.status.notice{top:12px;bottom:auto;left:12px;right:auto;display:block;max-width:calc(100% - 24px);background:var(--surface);color:var(--text-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 8px;box-shadow:var(--shadow)}
+.collaboration{border-bottom:1px solid var(--line);padding:10px 13px;font-size:11px;color:var(--muted)}
+.collaboration summary{font-weight:500;color:var(--text);cursor:pointer;overflow-wrap:anywhere}
+.collaboration ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px;overflow-wrap:anywhere}
+.collaboration button{white-space:normal;text-align:left;padding:4px 6px;border-color:var(--line);font-size:11px}
+.collaboration p{margin:7px 0;overflow-wrap:anywhere}
+.collaboration .person{display:flex;align-items:center;gap:5px}
+.person i{width:7px;height:7px;border-radius:50%;flex:none}
+.remote-mark{position:absolute;pointer-events:none;z-index:2002;border:1px solid var(--actor-color);border-radius:1px}
+.remote-mark span{position:absolute;bottom:100%;right:0;border-radius:4px 4px 0 0;background:var(--actor-color);color:white;white-space:nowrap;padding:2px 5px;transform-origin:100% 100%;font-size:11px}
+.remote-exit{pointer-events:none}
+.outline{z-index:2003}.editor{z-index:2004}.on-canvas,.status{z-index:1}
+@media(max-width:720px){.collaboration{padding:7px 8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><strong>Paper</strong><span>Design editor</span></div>
+  <div class="tools" role="toolbar" aria-label="Canvas tools">
+    <button data-tool="select" aria-label="Select (V)">Select <kbd>V</kbd></button>
+    <button data-tool="rect" aria-label="Rectangle (R)">Rectangle <kbd>R</kbd></button>
+    <button data-tool="text" aria-label="Text (T)">Text <kbd>T</kbd></button>
+    <button data-tool="board" aria-label="Artboard (A)">Artboard <kbd>A</kbd></button>
+    <button data-tool="pan" aria-label="Pan (H)">Pan <kbd>H</kbd></button>
+  </div>
+  <div class="actions">
+    <button id="undo" title="Undo" aria-label="Undo">↶</button><button id="redo" title="Redo" aria-label="Redo">↷</button>
+    <button id="blank">New blank</button><button id="import">Import</button><button id="export" aria-expanded="false" aria-controls="export-menu">Export</button>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+    <div class="export-menu" id="export-menu" hidden><button id="json">Download JSON</button><button id="svg">Download SVG</button></div>
+  </div>
+</header>
+<main class="workspace">
+  <aside class="layers" aria-label="Layers"><h2>Layers</h2><div id="layers" class="layer-list"></div></aside>
+  <section id="viewport" class="viewport" tabindex="0" aria-label="Design canvas"><div id="world" class="world"></div><div class="on-canvas" role="toolbar" aria-label="Zoom"><button id="out" aria-label="Zoom out">−</button><button id="fit" title="Fit drawing" aria-label="Fit drawing">100%</button><button id="in" aria-label="Zoom in">+</button></div><div id="status" class="status" role="status">Scroll to pan · Ctrl or ⌘ scroll to zoom</div></section>
+  <aside class="inspector" aria-label="Properties">
+    <details id="collaboration" class="collaboration" hidden open>
+      <summary id="share-heading">Shared canvas</summary>
+      <p id="share-state" role="status"></p>
+      <ul id="share-people" aria-label="People on this canvas"></ul>
+      <button id="agent-demo" disabled title="Run a scripted demo on a new artboard">Watch agent demo</button>
+      <button id="share-recovery" hidden>Download unsent changes</button>
+      <ul id="share-activity" aria-label="Recent canvas edits"></ul>
+    </details>
+    <h2>Properties</h2><div id="properties"></div>
+  </aside>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const viewport = byId('viewport');
+const world = byId('world');
+const layerList = byId('layers');
+const properties = byId('properties');
+const storageKey = 'fieldwork.design.v1';
+const kinds = {board: ['Artboard','▣'], rect: ['Rectangle','□'], text: ['Text','T'], image: ['Image','▧']};
+const icons = new Map();
+let iconLoader = null;
+const sample = [
+  {id:'board',kind:'board',name:'Sample · Weekend trail',x:0,y:0,w:640,h:440,fill:'#faf6e8',radius:0},
+  {id:'panel',kind:'rect',name:'Color field',x:32,y:32,w:576,h:376,fill:'#dbe8ca',radius:20},
+  {id:'sun',kind:'rect',name:'Sun',x:430,y:67,w:106,h:106,fill:'#f8bd69',radius:53},
+  {id:'mountain1',kind:'rect',name:'Ridge',x:344,y:165,w:220,h:170,fill:'#abc899',radius:85},
+  {id:'mountain2',kind:'rect',name:'Foothill',x:410,y:225,w:180,h:143,fill:'#8aad83',radius:72},
+  {id:'label',kind:'text',name:'Journal label',x:65,y:69,w:260,h:24,fill:'#355746',size:14,text:'FIELD NOTES   /   01'},
+  {id:'heading',kind:'text',name:'Title',x:62,y:129,w:330,h:153,fill:'#173e30',size:64,text:'Weekend\ntrail'},
+  {id:'caption',kind:'text',name:'Caption',x:65,y:329,w:313,h:35,fill:'#355746',size:17,text:'A little farther from town.'}
+];
+const clone = value => JSON.parse(JSON.stringify(value));
+const clamp = (value,min,max) => Math.min(max,Math.max(min,value));
+let items = clone(sample);
+let selected = null;
+let tool = 'select';
+let space = false;
+let drag = null;
+let editor = null;
+let collaboration = null;
+let undo = [];
+let redo = [];
+let view = {x:0,y:0,z:1};
+let storageFailed = false;
+const hint = 'Scroll to pan · Ctrl or ⌘ scroll to zoom';
+let statusTimer;
+
+function validate(file) {
+  if (file?.version !== 1 || !Array.isArray(file.items) || file.items.length > 2000) throw new Error('Choose a Fieldwork JSON file with up to 2,000 layers.');
+  const ids = new Set();
+  return file.items.map(item => {
+    if (!item || typeof item.kind !== 'string' || !Object.hasOwn(kinds,item.kind) || typeof item.id !== 'string' || !item.id || item.id.length > 100 || ids.has(item.id) || typeof item.name !== 'string' || item.name.length > 120 || typeof item.fill !== 'string' || !/^#[0-9a-f]{6}$/i.test(item.fill)) throw new Error('A layer has invalid properties.');
+    ids.add(item.id);
+    const {id,kind,name,x,y,w,h,fill,radius,size,text} = item;
+    if (![x,y,w,h].every(Number.isFinite) || Math.max(Math.abs(x),Math.abs(y)) > 1e6 || w < 1 || h < 1 || w > 10000 || h > 10000) throw new Error('A layer has invalid dimensions.');
+    // Optional styling (the backend checks it in full: src/shared/paper.ts).
+    const extra = {};
+    for (const key of ['opacity','parent','weight','align','font','stroke','strokeWidth','src']) if (item[key] !== undefined) extra[key] = item[key];
+    if (kind === 'text') {
+      if (!Number.isFinite(size) || size < 6 || size > 400 || typeof text !== 'string' || text.length > 4000) throw new Error('A text layer has invalid properties.');
+      return {id,kind,name,x,y,w,h,fill,size,text,...extra};
+    }
+    if (!Number.isFinite(radius) || radius < 0 || radius > 5000) throw new Error('A layer has an invalid corner radius.');
+    if (kind === 'image' && typeof item.src !== 'string') throw new Error('An image layer has no src.');
+    return {id,kind,name,x,y,w,h,fill,radius,...extra};
+  });
+}
+try {
+  const saved = localStorage.getItem(storageKey);
+  if (saved) items = validate(JSON.parse(saved));
+} catch { storageFailed = true; }
+
+function status(message) {
+  const output = byId('status');
+  output.textContent = message;
+  output.classList.add('notice');
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => {
+    output.classList.remove('notice');
+    output.textContent = storageFailed ? 'Local save unavailable · Export JSON to save' : hint;
+  },4500);
+}
+function persist() {
+  try { localStorage.setItem(storageKey,JSON.stringify({version:1,items})); storageFailed = false; }
+  catch { storageFailed = true; status('Local save unavailable · Export JSON to save'); }
+}
+function snapshot() { return {items:clone(items),selected}; }
+function record(before,keepFields=false) {
+  if (JSON.stringify(before.items) !== JSON.stringify(items)) {
+    undo.push(before);
+    if (undo.length > 60) undo.shift();
+    redo = [];
+    if (collaboration?.shared()) collaboration.commit(before.items,items);
+    else persist();
+  }
+  render(keepFields);
+}
+function history(from,to) {
+  if (!from.length || drag || !canEdit()) return;
+  const before = snapshot();
+  to.push(before);
+  ({items,selected} = from.pop());
+  if (collaboration?.shared()) collaboration.commit(before.items,items);
+  else persist();
+  render();
+}
+function canEdit() { return !collaboration || collaboration.canEdit(); }
+function notifySelection() { collaboration?.selectionChanged(); }
+function element(tag,className,text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function place(node,item) {
+  const {x,y,w,h} = item;
+  Object.assign(node.style,{left:`${x}px`,top:`${y}px`,width:`${w}px`,height:`${h}px`});
+}
+function activeItem() { return items.find(item => item.id === selected); }
+function orderedItems() { return [...items.filter(item => item.kind === 'board'), ...items.filter(item => item.kind !== 'board')]; }
+function updateView() {
+  world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.z})`;
+  viewport.style.backgroundSize = `${18*view.z}px ${18*view.z}px`;
+  viewport.style.backgroundPosition = `${view.x}px ${view.y}px`;
+  byId('fit').textContent = `${Math.round(view.z*100)}%`;
+  byId('in').disabled = view.z >= 4;
+  byId('out').disabled = view.z <= .1;
+}
+const canvasNodes = new Map();
+let canvasOutline;
+function renderCanvas() {
+  const live = new Set(items.map(item => item.id));
+  for (const [id,node] of canvasNodes) {
+    if (live.has(id)) continue;
+    node.remove();
+    canvasNodes.delete(id);
+  }
+  for (const [index,item] of orderedItems().entries()) {
+    let node = canvasNodes.get(item.id);
+    if (!node || node.dataset.kind !== item.kind) {
+      node?.remove();
+      node = element('div',`item ${item.kind}`);
+      node.dataset.id = item.id;
+      node.dataset.kind = item.kind;
+      canvasNodes.set(item.id,node);
+      world.append(node);
+    }
+    node.style.zIndex = index;
+    place(node,item);
+    node.style.opacity = item.opacity ?? '';
+    if (item.kind === 'text') {
+      if (node.textContent !== item.text) node.textContent = item.text;
+      node.style.color = item.fill;
+      node.style.fontSize = `${item.size}px`;
+      node.style.fontWeight = item.weight ?? '';
+      node.style.textAlign = item.align ?? '';
+      node.style.fontFamily = item.font === 'mono' ? 'var(--font-mono)' : '';
+    } else {
+      node.style.background = item.fill;
+      node.style.borderRadius = `${item.radius}px`;
+      const ring = item.stroke ? `inset 0 0 0 ${item.strokeWidth ?? 1}px ${item.stroke}` : '';
+      node.style.boxShadow = item.kind === 'board' ? [ring,'var(--shadow)'].filter(Boolean).join(',') : ring;
+      if (item.kind === 'image') {
+        const url = imageUrl(item.src);
+        node.style.backgroundImage = url ? `url("${url}")` : '';
+        node.style.backgroundSize = 'cover';
+        node.style.backgroundPosition = 'center';
+        node.style.imageRendering = item.src?.startsWith('icon:') ? 'pixelated' : '';
+        node.title = url ? '' : `${item.src} not found`;
+      }
+      if (item.kind === 'board') {
+        if (!node.firstChild) node.append(element('div','board-title',item.name));
+        else if (node.firstChild.textContent !== item.name) node.firstChild.textContent = item.name;
+      }
+    }
+  }
+  canvasOutline?.remove();
+  const item = activeItem();
+  if (!item) return;
+  const outline = element('div','outline');
+  outline.style.borderWidth = `${1/view.z}px`;
+  place(outline,item);
+  for (const [dir,left,top] of [['nw',0,0],['ne',100,0],['sw',0,100],['se',100,100]]) {
+    const handle = element('div','handle');
+    handle.dataset.dir = dir;
+    Object.assign(handle.style,{left:`${left}%`,top:`${top}%`,width:`${9/view.z}px`,height:`${9/view.z}px`,borderWidth:`${1/view.z}px`});
+    outline.append(handle);
+  }
+  world.append(outline);
+  canvasOutline = outline;
+}
+// Images: "icon:BTN<Name>" comes from the window's Warcraft III icons (avatars.icons), loaded once.
+function imageUrl(src) {
+  if (typeof src !== 'string') return null;
+  if (!src.startsWith('icon:')) return src;
+  const name = src.slice(5);
+  if (icons.has(name)) return icons.get(name);
+  loadIcons();
+  return null;
+}
+function loadIcons() {
+  const host = collaboration?.host;
+  if (!host || iconLoader) return;
+  const want = [...new Set(items.filter(item => item.src?.startsWith('icon:')).map(item => item.src.slice(5)))].filter(name => !icons.has(name));
+  if (!want.length) return;
+  iconLoader = host.icons(want).then(data => {
+    for (const name of want) icons.set(name, data?.[name] ?? null);
+  }).catch(() => { for (const name of want) icons.set(name, null); }).finally(() => { iconLoader = null; renderCanvas(); });
+}
+function descendants(id) {
+  const out = [];
+  const seen = new Set([id]);
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const item of items) if (item.parent && seen.has(item.parent) && !seen.has(item.id)) { seen.add(item.id); out.push(item); grew = true; }
+  }
+  return out;
+}
+function renderLayers() {
+  layerList.replaceChildren();
+  if (!items.length) layerList.append(element('p','empty','Add a rectangle, text or artboard.'));
+  for (const item of orderedItems().reverse()) {
+    const button = element('button','layer');
+    button.dataset.id = item.id;
+    button.setAttribute('aria-pressed',String(item.id===selected));
+    const icon = element('span','kind',kinds[item.kind][1]);
+    icon.setAttribute('aria-hidden','true');
+    button.append(icon,element('span','',item.name || kinds[item.kind][0]));
+    layerList.append(button);
+  }
+}
+function renderProperties() {
+  properties.replaceChildren();
+  const item = activeItem();
+  if (!item) { properties.append(element('p','empty','Select a layer to edit its properties.')); return; }
+  const fields = element('div','fields');
+  function field(key,title,type,min,max,wide=false) {
+    const label = element('label',wide ? 'wide' : '',title);
+    const input = element('input');
+    input.type = type;
+    input.disabled = !canEdit();
+    input.value = typeof item[key] === 'number' ? Number(item[key].toFixed(2)) : item[key];
+    if (min !== undefined) { input.min = min; input.max = max; input.step = 'any'; }
+    if (key === 'name') input.maxLength = 120;
+    input.addEventListener('change',() => {
+      if (!canEdit()) return;
+      const before = snapshot();
+      if (type === 'number') {
+        if (Number.isFinite(input.valueAsNumber)) item[key] = clamp(input.valueAsNumber,min,max);
+      } else item[key] = input.value;
+      input.value = typeof item[key] === 'number' ? Number(item[key].toFixed(2)) : item[key];
+      record(before,true);
+    });
+    input.dataset.field = key;
+    label.append(input);
+    fields.append(label);
+  }
+  field('name','Name','text',undefined,undefined,true);
+  field('x','X','number',-1e6,1e6);
+  field('y','Y','number',-1e6,1e6);
+  field('w','Width','number',8,10000);
+  field('h','Height','number',8,10000);
+  field('fill',item.kind === 'text' ? 'Text color' : 'Fill','color');
+  if (item.kind === 'text') field('size','Font size','number',6,400);
+  else field('radius','Corner radius','number',0,5000);
+  if (item.kind === 'image') field('src','Image (icon:BTN… or data URL)','text',undefined,undefined,true);
+  if (item.opacity === undefined) item.opacity = 1;
+  field('opacity','Opacity','number',0,1);
+  if (item.opacity === 1) delete item.opacity;
+  const controls = element('div','selection-actions');
+  if (item.kind === 'text') {
+    const edit = element('button','','Edit text');
+    edit.disabled = !canEdit();
+    edit.onclick = () => editText(item);
+    controls.append(edit);
+  }
+  const copy = element('button','','Duplicate');
+  copy.disabled = !canEdit();
+  copy.onclick = duplicate;
+  const remove = element('button','','Delete');
+  remove.disabled = !canEdit();
+  remove.onclick = deleteItem;
+  controls.append(copy,remove);
+  properties.append(fields,element('div','divider'),controls);
+}
+function render(keepFields=false) {
+  renderCanvas();
+  renderLayers();
+  if (!keepFields) renderProperties();
+  renderEditControls();
+  notifySelection();
+}
+function renderEditControls() {
+  const locked = !canEdit();
+  byId('undo').disabled = locked || !undo.length;
+  byId('redo').disabled = locked || !redo.length;
+  byId('blank').disabled = locked;
+  byId('import').disabled = locked;
+  document.querySelectorAll('button[data-tool]:not([data-tool=select]):not([data-tool=pan])').forEach(button => { button.disabled = locked; });
+  properties.querySelectorAll('input,button').forEach(control => { control.disabled = locked; });
+}
+function setTool(value) {
+  tool = value;
+  viewport.dataset.tool = tool;
+  document.querySelectorAll('button[data-tool]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.tool===tool)));
+}
+function select(id) { selected = id; render(); }
+function createId() { return globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`; }
+function duplicate() {
+  if (!canEdit()) return;
+  const item = activeItem();
+  if (!item) return;
+  if (items.length >= 2000) { status('Layer limit reached'); return; }
+  const before = snapshot();
+  const copy = {...item,id:createId(),x:Math.min(1e6,item.x+16),y:Math.min(1e6,item.y+16),name:`${item.name.slice(0,115)} copy`};
+  items.push(copy);
+  selected = copy.id;
+  record(before);
+}
+function deleteItem() {
+  if (!canEdit()) return;
+  if (!activeItem()) return;
+  const before = snapshot();
+  items = items.filter(item => item.id !== selected);
+  selected = null;
+  record(before);
+}
+function fit() { focusBounds(bounds(),items.length > 0); }
+function focusBounds(b,hasBounds=true) {
+  const width = viewport.clientWidth;
+  const height = viewport.clientHeight;
+  const padding = Math.min(96,width*.2,height*.2);
+  const z = hasBounds ? clamp(Math.min((width-padding)/b.w,(height-padding)/b.h,1),.1,4) : 1;
+  view = {z,x:(width-b.w*z)/2-b.x*z,y:(height-b.h*z)/2-b.y*z};
+  updateView();
+  renderCanvas();
+}
+function bounds() {
+  if (!items.length) return {x:0,y:0,w:0,h:0};
+  const x = Math.min(...items.map(item => item.x));
+  const y = Math.min(...items.map(item => item.y));
+  return {x,y,w:Math.max(...items.map(item => item.x+item.w))-x,h:Math.max(...items.map(item => item.y+item.h))-y};
+}
+function zoom(z,x=viewport.clientWidth/2,y=viewport.clientHeight/2) {
+  z = clamp(z,.1,4);
+  const ratio = z/view.z;
+  view = {z,x:x-(x-view.x)*ratio,y:y-(y-view.y)*ratio};
+  updateView();
+  renderCanvas();
+}
+function point(event) {
+  const box = viewport.getBoundingClientRect();
+  return {x:event.clientX-box.left,y:event.clientY-box.top};
+}
+function worldPoint(point) { return {x:(point.x-view.x)/view.z,y:(point.y-view.y)/view.z}; }
+function editText(item) {
+  if (!canEdit() || !item || item.kind !== 'text' || editor) return;
+  const before = snapshot();
+  const input = element('textarea','editor');
+  input.setAttribute('aria-label','Edit canvas text');
+  input.maxLength = 4000;
+  input.value = item.text;
+  place(input,item);
+  input.style.fontSize = `${item.size}px`;
+  input.style.color = item.fill;
+  editor = {finish};
+  world.append(input);
+  input.focus({preventScroll:true});
+  input.select();
+  function finish(save) {
+    if (!editor) return;
+    editor = null;
+    if (save) item.text = input.value;
+    input.remove();
+    record(before);
+    collaboration?.settle();
+  }
+  input.addEventListener('blur',() => finish(true));
+  input.addEventListener('keydown',event => {
+    if (event.key === 'Escape' || (event.key === 'Enter' && (event.metaKey || event.ctrlKey))) {
+      event.preventDefault();
+      finish(event.key !== 'Escape');
+      viewport.focus({preventScroll:true});
+    }
+  });
+}
+viewport.addEventListener('pointerdown',event => {
+  if (event.target.closest('button,textarea') || drag || ![0,1].includes(event.button)) return;
+  editor?.finish(true);
+  viewport.focus({preventScroll:true});
+  event.preventDefault();
+  const screen = point(event);
+  const start = worldPoint(screen);
+  const dir = event.target.dataset.dir;
+  const id = event.target.closest('[data-id]')?.dataset.id;
+  const before = snapshot();
+  if (space || tool === 'pan' || event.button === 1) {
+    drag = {type:'pan',screen,origin:{...view}};
+    viewport.classList.add('panning');
+  } else if (!canEdit()) {
+    select(id ?? null);
+    return;
+  } else if (tool !== 'select') {
+    if (items.length >= 2000) { status('Layer limit reached'); return; }
+    const item = {id:createId(),kind:tool,name:kinds[tool][0],x:clamp(Math.round(start.x),-1e6,1e6),y:clamp(Math.round(start.y),-1e6,1e6),w:8,h:8,fill:tool==='board'?'#ffffff':'#355746'};
+    if (tool === 'text') Object.assign(item,{text:'Type here',size:28});
+    else item.radius = 0;
+    items.push(item);
+    selected = item.id;
+    drag = {type:'create',item,start,screen,before};
+    render();
+  } else if (dir && activeItem()) {
+    const item = activeItem();
+    drag = {type:'resize',item,start,dir,origin:{...item},before};
+  } else if (id) {
+    select(id);
+    const item = activeItem();
+    drag = {type:'move',item,start,origin:{...item},before,kids:descendants(item.id).map(kid => ({kid,x:kid.x,y:kid.y}))};
+  } else { select(null); return; }
+  viewport.setPointerCapture(event.pointerId);
+  drag.pointer = event.pointerId;
+});
+viewport.addEventListener('pointermove',event => {
+  if (!drag || event.pointerId !== drag.pointer) return;
+  const screen = point(event);
+  const current = worldPoint(screen);
+  const {type,item,start,origin,dir} = drag;
+  if (type === 'pan') {
+    view.x = origin.x+screen.x-drag.screen.x;
+    view.y = origin.y+screen.y-drag.screen.y;
+    updateView();
+    return;
+  }
+  const dx = Math.round(current.x-start.x);
+  const dy = Math.round(current.y-start.y);
+  if (type === 'move') {
+    item.x = clamp(origin.x+dx,-1e6,1e6);
+    item.y = clamp(origin.y+dy,-1e6,1e6);
+    for (const {kid,x,y} of drag.kids) { kid.x = clamp(x+item.x-origin.x,-1e6,1e6); kid.y = clamp(y+item.y-origin.y,-1e6,1e6); }
+  } else if (type === 'create') {
+    item.x = clamp(Math.round(Math.min(start.x,current.x)),-1e6,1e6);
+    item.y = clamp(Math.round(Math.min(start.y,current.y)),-1e6,1e6);
+    item.w = clamp(Math.abs(dx),8,10000);
+    item.h = clamp(Math.abs(dy),8,10000);
+  } else {
+    const west = dir.includes('w');
+    const north = dir.includes('n');
+    item.w = clamp(origin.w+(west?-dx:dx),8,10000);
+    item.h = clamp(origin.h+(north?-dy:dy),8,10000);
+    item.x = clamp(west ? origin.x+origin.w-item.w : origin.x,-1e6,1e6);
+    item.y = clamp(north ? origin.y+origin.h-item.h : origin.y,-1e6,1e6);
+  }
+  renderCanvas();
+});
+function endDrag(event,cancel=false) {
+  if (!drag || drag.pointer !== event.pointerId) return;
+  const action = drag;
+  drag = null;
+  viewport.classList.remove('panning');
+  if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
+  if (action.type === 'pan') { collaboration?.settle(); return; }
+  if (cancel) { ({items,selected} = action.before); render(); collaboration?.settle(); return; }
+  if (action.type === 'create') {
+    const {item,screen} = action;
+    const end = point(event);
+    if (Math.hypot(end.x-screen.x,end.y-screen.y) < 5) {
+      const defaults = {board:[400,300],rect:[150,100],text:[240,54]};
+      [item.w,item.h] = defaults[item.kind];
+    }
+    setTool('select');
+    record(action.before);
+    if (item.kind === 'text') editText(item);
+  } else record(action.before);
+  collaboration?.settle();
+}
+viewport.addEventListener('pointerup',event => endDrag(event));
+viewport.addEventListener('pointercancel',event => endDrag(event,true));
+viewport.addEventListener('lostpointercapture',event => endDrag(event,true));
+viewport.addEventListener('dblclick',event => {
+  if (event.target.closest('button')) return;
+  const item = activeItem();
+  if (item?.kind !== 'text') return;
+  const p = worldPoint(point(event));
+  if (p.x >= item.x && p.x <= item.x+item.w && p.y >= item.y && p.y <= item.y+item.h) editText(item);
+});
+viewport.addEventListener('wheel',event => {
+  if (editor || drag) return;
+  event.preventDefault();
+  const factor = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientHeight : 1;
+  if (event.ctrlKey || event.metaKey) {
+    const p = point(event);
+    zoom(view.z*Math.exp(-event.deltaY*factor*.002),p.x,p.y);
+  } else {
+    view.x -= (event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX)*factor;
+    if (!event.shiftKey || event.deltaX) view.y -= event.deltaY*factor;
+    updateView();
+  }
+},{passive:false});
+
+function closeExport() {
+  byId('export-menu').hidden = true;
+  byId('export').setAttribute('aria-expanded','false');
+}
+document.querySelectorAll('button[data-tool]').forEach(button => {
+  button.onclick = () => { setTool(button.dataset.tool); viewport.focus({preventScroll:true}); };
+});
+layerList.addEventListener('click',event => {
+  const layer = event.target.closest('button[data-id]');
+  if (!layer) return;
+  select(layer.dataset.id);
+  [...layerList.children].find(button => button.dataset.id === selected)?.focus({preventScroll:true});
+});
+byId('undo').onclick = () => history(undo,redo);
+byId('redo').onclick = () => history(redo,undo);
+byId('fit').onclick = fit;
+byId('out').onclick = () => zoom(view.z/1.25);
+byId('in').onclick = () => zoom(view.z*1.25);
+byId('blank').onclick = () => {
+  if (!canEdit()) return;
+  const before = snapshot();
+  items = [];
+  selected = null;
+  setTool('select');
+  record(before);
+  fit();
+  status('Blank document · Undo to restore the previous design');
+};
+byId('export').onclick = () => {
+  const menu = byId('export-menu');
+  menu.hidden = !menu.hidden;
+  byId('export').setAttribute('aria-expanded',String(!menu.hidden));
+  if (!menu.hidden) byId('json').focus();
+};
+document.addEventListener('pointerdown',event => {
+  if (!event.target.closest('#export,#export-menu')) closeExport();
+});
+byId('import').onclick = () => byId('file').click();
+byId('file').onchange = async event => {
+  const [file] = event.target.files;
+  event.target.value = '';
+  if (!file) return;
+  try {
+    if (file.size > 5e6) throw new Error('The JSON file exceeds 5 MB.');
+    let data;
+    try { data = JSON.parse(await file.text()); }
+    catch { throw new Error('The file is not valid JSON.'); }
+    const imported = validate(data);
+    if (drag || !canEdit()) return;
+    editor?.finish(true);
+    const before = snapshot();
+    items = imported;
+    selected = null;
+    setTool('select');
+    record(before);
+    fit();
+    status('Imported design');
+  } catch (error) { status(error.message); byId('import').title = error.message; }
+};
+function download(name,type,data) {
+  const url = URL.createObjectURL(new Blob([data],{type}));
+  const link = element('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+  closeExport();
+  byId('export').focus();
+}
+const escapeXml = value => value.replace(/[&<>"']/g,char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'})[char]).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'');
+byId('json').onclick = () => download('fieldwork.json','application/json',JSON.stringify({version:1,items},null,2));
+byId('svg').onclick = () => {
+  const {x,y,w,h} = bounds();
+  const canvas = element('canvas');
+  const context = canvas.getContext('2d');
+  const markup = orderedItems().map((item,index) => {
+    const {x,y,w,h,fill,radius,size,text} = item;
+    const box = `x="${x}" y="${y}" width="${w}" height="${h}"`;
+    const alpha = item.opacity !== undefined ? ` opacity="${item.opacity}"` : '';
+    const ring = item.stroke ? ` stroke="${item.stroke}" stroke-width="${item.strokeWidth ?? 1}"` : '';
+    if (item.kind === 'image') {
+      const url = imageUrl(item.src);
+      return `<rect ${box} rx="${radius}" fill="${fill}"${alpha}/>${url ? `<image ${box} href="${escapeXml(url)}" preserveAspectRatio="xMidYMid slice"${alpha}/>` : ''}${ring ? `<rect ${box} rx="${radius}" fill="none"${ring}/>` : ''}`;
+    }
+    if (item.kind !== 'text') return `<rect ${box} rx="${radius}" fill="${fill}"${ring}${alpha}/>`;
+    context.font = `${size}px system-ui`;
+    const lines = text.split('\n').flatMap(paragraph => wrapText(paragraph,w,context));
+    const spans = lines.map((line,i) => `<tspan x="${x}" y="${y+size*(.91+i*1.15)}">${escapeXml(line)}</tspan>`).join('');
+    return `<clipPath id="clip${index}"><rect ${box}/></clipPath><text clip-path="url(#clip${index})" font-family="system-ui,sans-serif" font-size="${size}" fill="${fill}" xml:space="preserve">${spans}</text>`;
+  }).join('\n');
+  download('fieldwork.svg','image/svg+xml',`<svg xmlns="http://www.w3.org/2000/svg" width="${w||1}" height="${h||1}" viewBox="${x} ${y} ${w||1} ${h||1}">\n${markup}\n</svg>`);
+};
+function wrapText(paragraph,width,context) {
+  const lines = [];
+  let line = '';
+  for (const word of paragraph.match(/\s+|\S+/g) || []) {
+    if (line && context.measureText(line+word).width > width && /\S/.test(word)) { lines.push(line); line = ''; }
+    for (const char of word) {
+      if (line && context.measureText(line+char).width > width) { lines.push(line); line = ''; }
+      line += char;
+    }
+  }
+  lines.push(line);
+  return lines;
+}
+document.addEventListener('keydown',event => {
+  if (event.isComposing || event.target.closest('input,textarea,[contenteditable]') || drag) return;
+  const key = event.key.toLowerCase();
+  const command = event.ctrlKey || event.metaKey;
+  if (command && !event.altKey) {
+    if (key === 'z') { event.preventDefault(); event.shiftKey ? history(redo,undo) : history(undo,redo); }
+    if (key === 'y') { event.preventDefault(); history(redo,undo); }
+    if (key === 'd' && activeItem()) { event.preventDefault(); duplicate(); }
+    return;
+  }
+  if (event.altKey) return;
+  if (key === ' ' && !event.target.closest('button')) { event.preventDefault(); space = true; return; }
+  if (key === 'escape') {
+    if (!byId('export-menu').hidden) { closeExport(); byId('export').focus(); return; }
+    setTool('select');
+    select(null);
+    return;
+  }
+  const shortcut = {v:'select',r:'rect',t:'text',a:'board',h:'pan'}[key];
+  if (shortcut) { if (canEdit() || ['select','pan'].includes(shortcut)) setTool(shortcut); return; }
+  const item = activeItem();
+  if (key === '0') fit();
+  if (key === '+' || key === '=') zoom(view.z*1.25);
+  if (key === '-') zoom(view.z/1.25);
+  if (!item || !canEdit()) return;
+  if (key === 'delete' || key === 'backspace') { event.preventDefault(); deleteItem(); }
+  if (key === 'enter' && event.target === viewport && item.kind === 'text') editText(item);
+  const direction = {arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[key];
+  if (direction) {
+    event.preventDefault();
+    const before = snapshot();
+    const step = event.shiftKey ? 10 : 1;
+    item.x = clamp(item.x+direction[0]*step,-1e6,1e6);
+    item.y = clamp(item.y+direction[1]*step,-1e6,1e6);
+    record(before);
+  }
+});
+document.addEventListener('keyup',event => { if (event.code === 'Space') space = false; });
+window.addEventListener('blur',() => { space = false; });
+setTool('select');
+render();
+fit();
+if (storageFailed) status('The saved design could not be loaded');
+// Shared canvas: inside Neurath, Paper.tsx hands over a host (the backend's paper.document /
+// paper.edit, avatars.icons, and the shared diff). The design then lives in the Mac backend, so
+// Owner and any number of agents edit one canvas: each local edit goes up as per-layer
+// operations, and others' edits come down within a second, marked with who made them.
+// Without a host (opened on its own) it stays a local editor saving to localStorage.
+window.fieldworkConnect = host => {
+  if (collaboration) return;
+  const me = 'Owner';
+  const palette = ['#c96442','#3b7dd8','#2f9e6e','#9a5bd1','#c28a00','#d6457a','#178a8a'];
+  const colourOf = name => palette[[...name].reduce((sum,char) => sum+char.charCodeAt(0),0)%palette.length];
+  let rev = -1;
+  let inflight = 0;
+  let waiting = null;
+  let queue = Promise.resolve();
+  let log = [];
+  let reach = '';
+  const busy = () => Boolean(drag || editor || inflight);
+  const ago = at => {
+    const s = Math.max(0,Math.round((Date.now()-Date.parse(at))/1000));
+    return s < 60 ? `${s} s ago` : s < 3600 ? `${Math.round(s/60)} min ago` : `${Math.round(s/3600)} h ago`;
+  };
+  function panel() {
+    const box = byId('collaboration');
+    box.hidden = false;
+    byId('agent-demo').hidden = true;
+    byId('share-heading').textContent = 'Shared canvas';
+    byId('share-state').textContent = reach || (rev > 0 ? `Live · edit ${rev} · agents edit with paper.edit` : 'Live · agents edit with paper.edit');
+    const recent = log.filter(entry => Date.now()-Date.parse(entry.at) < 30*60e3);
+    const people = [...new Set([me,...recent.map(entry => entry.actor)])];
+    byId('share-people').replaceChildren(...people.map(name => {
+      const row = element('li','person');
+      const dot = element('i');
+      dot.style.background = colourOf(name);
+      row.append(dot,element('span','',name === me ? `${me} (you)` : name));
+      return row;
+    }));
+    byId('share-activity').replaceChildren(...log.slice(0,8).map(entry => element('li','',`${entry.actor} ${entry.summary} · ${ago(entry.at)}`)));
+  }
+  function mark(changed,actor) {
+    const colour = colourOf(actor);
+    for (const item of changed) {
+      const node = element('div','remote-mark');
+      node.style.setProperty('--actor-color',colour);
+      place(node,item);
+      node.style.borderWidth = `${2/view.z}px`;
+      const label = element('span','',actor);
+      label.style.transform = `scale(${1/view.z})`;
+      node.append(label);
+      world.append(node);
+      setTimeout(() => node.remove(),2500);
+    }
+  }
+  function adopt(doc,announce) {
+    const was = new Map(items.map(item => [item.id,JSON.stringify(item)]));
+    items = doc.items;
+    rev = doc.rev;
+    log = doc.log ?? log;
+    if (selected && !items.some(item => item.id === selected)) selected = null;
+    render();
+    panel();
+    if (announce && doc.by && doc.by !== me) {
+      const changed = items.filter(item => was.get(item.id) !== JSON.stringify(item));
+      mark(changed.slice(0,40),doc.by);
+      status(`${doc.by} edited the design · Ctrl/⌘+Z undoes`);
+    }
+  }
+  collaboration = {
+    host,
+    shared: () => true,
+    canEdit: () => true,
+    selectionChanged() {},
+    commit(before,after) {
+      const ops = host.diff(before,after);
+      if (!ops.length) return;
+      inflight++;
+      queue = queue.then(() => host.edit(ops,false)).then(reply => {
+        rev = reply.rev;
+        if (reply.skipped?.length) status('Someone else changed those layers first · their version kept');
+        if (inflight === 1 && !drag && !editor) adopt({...reply,log},false);
+        reach = '';
+      }).catch(error => {
+        reach = `Not saved: ${error?.message ?? error}`;
+        status(reach);
+      }).finally(() => { inflight--; panel(); });
+    },
+    settle() {
+      if (!waiting || busy()) return;
+      const doc = waiting;
+      waiting = null;
+      adopt(doc,true);
+    },
+  };
+  async function poll() {
+    try {
+      if (!document.hidden) {
+        const doc = await host.document(rev);
+        reach = '';
+        if (!doc.unchanged) {
+          if (busy()) waiting = doc;
+          else adopt(doc,true);
+        } else panel();
+      }
+    } catch (error) {
+      reach = `Can’t reach the backend: ${error?.message ?? error}`;
+      panel();
+    }
+    setTimeout(poll,700);
+  }
+  (async () => {
+    try {
+      const doc = await host.document();
+      const seededKey = `${storageKey}.shared`;
+      const theirs = new Set(doc.items.map(item => item.id));
+      const mine = localStorage.getItem(seededKey) ? [] : items.filter(item => !theirs.has(item.id));
+      if (mine.length) {
+        const merged = [...mine,...doc.items];
+        adopt({...doc,items:merged},false);
+        fit();
+        collaboration.commit(doc.items,merged);
+      } else { adopt(doc,false); fit(); }
+      try { localStorage.setItem(seededKey,'1'); } catch {}
+    } catch (error) { reach = `Can’t reach the backend: ${error?.message ?? error}`; }
+    undo = [];
+    redo = [];
+    renderEditControls();
+    panel();
+    setTimeout(poll,700);
+  })();
+};
+</script>
+</body>
+</html>

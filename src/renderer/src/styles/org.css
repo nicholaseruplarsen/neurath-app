@@ -1,0 +1,70 @@
+.org-team {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  justify-content: center;
+}
+.org-person {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: transform var(--dur, 160ms) var(--ease, ease), box-shadow var(--dur, 160ms) var(--ease, ease);
+}
+.org-face {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text) 7%, var(--surface));
+  transition: background-color var(--dur, 160ms) var(--ease, ease);
+}
+.org-person .org-initial {
+  font-size: 11px;
+}
+.org-person:hover .org-face {
+  background: color-mix(in srgb, var(--text) 13%, var(--surface));
+}
+.org-person:hover {
+  transform: scale(1.08);
+}
+.org-person.is-picked {
+  box-shadow: 0 0 0 2px var(--accent, var(--accent-blue));
+}
+.org-person:focus {
+  outline: none;
+}
+.org-person:focus-visible {
+  box-shadow: 0 0 0 2px var(--bg, var(--surface)), 0 0 0 4px var(--accent, var(--accent-blue));
+}
+.org-pdot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--bg, var(--surface));
+  background: var(--text-faint);
+}
+.org-person[data-state='working'] .org-pdot {
+  background: var(--info);
+}
+.org-person[data-state='needs_you'] .org-pdot {
+  background: var(--clay);
+}
+.org-person[data-state='failed'] .org-pdot {
+  background: var(--danger);
+}.hd-edge.is-dashed {
+  stroke-dasharray: 4 4;
+  opacity: 0.8;
+}

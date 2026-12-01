@@ -1,0 +1,8 @@
+:root[data-bubble-sides='mine'] .t-msg-incoming > .t-env-label .ag-avatar-link,
+:root[data-bubble-sides='mine'] .t-msg-incoming > .t-env-label > .ag-avatar,
+:root[data-bubble-sides='mine'] .t-msg-incoming > .t-env-label > .t-name-link > .ag-avatar {
+  order: -1;
+}
+:root[data-bubble-sides='mine'] .t-msg-incoming > .t-msg-foot > .t-raw-toggle {
+  order: 9;
+}
